@@ -1,4 +1,3 @@
-import React from 'react';
 import introImage from './assets/intro.png'; 
 
 const App = () => {
