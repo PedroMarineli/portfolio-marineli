@@ -4,7 +4,7 @@ import Emaillogo from './assets/envelope-fill.svg'
 
 const Header = () => {
     return (
-        <div className="navbar bg-base-100 shadow-sm">
+        <div className="navbar bg-amber-500 shadow-sm px-8">
             <div className="navbar-start">
                 <div className="dropdown">
                 <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -19,7 +19,7 @@ const Header = () => {
                     <li><a>About me</a></li>
                 </ul>
                 </div>
-                <a className="btn btn-ghost text-xl">daisyUI</a>
+                <a className="btn btn-ghost text-xl">marineli.tech</a>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">
@@ -29,10 +29,10 @@ const Header = () => {
                 <li><a>About me</a></li>
                 </ul>
             </div>
-            <div className="navbar-end">
-                <img src={Emaillogo} alt="Email Logo" />
-                <img src={Githublogo} alt="Github Logo" />
-                <img src={Linkedinlogo} alt="LinkedIn Logo" />
+            <div className="navbar-end gap-3">
+                <img src={Emaillogo} alt="Email Logo" className='w-8'/>
+                <img src={Githublogo} alt="Github Logo" className='w-8'/>
+                <img src={Linkedinlogo} alt="LinkedIn Logo" className='w-8'/>
             </div>
         </div>
     );
