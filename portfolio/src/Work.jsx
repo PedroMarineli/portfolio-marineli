@@ -18,13 +18,9 @@ const Work = () => {
                 </svg>
                 </div>
                 <div className="timeline-start mb-10 md:text-end">
-                <time className="font-mono italic">1984</time>
-                <div className="text-lg font-black">First Macintosh computer</div>
-                The Apple Macintosh—later rebranded as the Macintosh 128K—is the original Apple Macintosh
-                personal computer. It played a pivotal role in establishing desktop publishing as a general
-                office function. The motherboard, a 9 in (23 cm) CRT monitor, and a floppy drive were housed
-                in a beige case with integrated carrying handle; it came with a keyboard and single-button
-                mouse.
+                <time className="font-mono italic">2023-2025</time>
+                <div className="text-lg font-black">Suporte técnico</div>
+                Com uma abordagem focada no suporte ao usuário, atuei na resolução direta de incidentes de hardware e software para garantir a continuidade das operações dos departamentos. Minhas responsabilidades incluíam a manutenção completa de desktops e notebooks, desde a formatação e instalação de sistemas operacionais até a substituição de componentes, além do gerenciamento de problemas de rede local (LAN) e da manutenção de impressoras para assegurar a conectividade e a disponibilidade dos recursos.
                 </div>
                 <hr />
             </li>
@@ -45,11 +41,9 @@ const Work = () => {
                 </svg>
                 </div>
                 <div className="timeline-end md:mb-10">
-                <time className="font-mono italic">1998</time>
-                <div className="text-lg font-black">iMac</div>
-                iMac is a family of all-in-one Mac desktop computers designed and built by Apple Inc. It has
-                been the primary part of Apple's consumer desktop offerings since its debut in August 1998,
-                and has evolved through seven distinct forms
+                <time className="font-mono italic">2025</time>
+                <div className="text-lg font-black">Estágio em Cloud & DevSecOps</div>
+                Atuei na automação de CI/CD, implementando e mantendo pipelines de Integração e Entrega Contínua com Jenkins para automatizar tarefas e otimizar o fluxo de trabalho. Utilizei serviços da AWS para dar suporte à infraestrutura e ao deploy de aplicações e trabalhei diretamente com Kubernetes (K8s) para gerenciar o ciclo de vida de aplicações em contêineres, incluindo a configuração de deployments, services e a monitoração do ambiente. Fomentando a cultura DevOps, também utilizei ferramentas como Git para versionamento e colaborei para a melhoria contínua da infraestrutura e dos processos de desenvolvimento.
                 </div>
                 <hr />
             </li>       
