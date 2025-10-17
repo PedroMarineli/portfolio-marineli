@@ -2,7 +2,7 @@ const Footer = () => {
     return (
         <footer className="footer sm:footer-horizontal bg-base-200 text-base-content p-10">
             <aside>
-                <h1>marineli.tech</h1>
+                <h1 className="font-cal-sans text-2xl">marineli.tech</h1>
                 <p>
                 @2025. Pedro Marineli. All rights reserved.
                 <br />

@@ -19,7 +19,7 @@ const Header = () => {
                     <li><a>About me</a></li>
                 </ul>
                 </div>
-                <a className="btn btn-ghost text-xl">marineli.tech</a>
+                <a className="btn btn-ghost text-xl font-cal-sans">marineli.tech</a>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">

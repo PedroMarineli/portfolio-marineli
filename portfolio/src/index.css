@@ -1,2 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Cal+Sans&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Questrial&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 @plugin "daisyui";
+
+
+@theme {
+  --font-cal-sans: "Cal Sans", sans-serif;
+  --font-nunito: "Nunito", sans-serif;
+  --font-questrial: "Questrial", sans-serif;
+  --font-saira: "Saira", sans-serif;
+}
+@layer base {
+  body {
+    @apply font-nunito;
+  }
+}
