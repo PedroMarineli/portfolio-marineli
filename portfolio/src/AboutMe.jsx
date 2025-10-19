@@ -2,7 +2,7 @@ import introImage from './assets/intro.png';
 
 const AboutMe = () => {
     return (
-        <div className='flex flex-col items-center justify-center min-h-screen bg-base-200 p-8 gap-4'>
+        <div className='flex flex-col items-center justify-center min-h-screen p-8 gap-4'>
             <h2 className='self-start text-4xl my-4'>About Me</h2>
             <div className='flex flex-row items-start gap-4 m-right-8 pr-50'>
                 <img src={introImage} alt="my photo" className='mask mask-squircle'/>
