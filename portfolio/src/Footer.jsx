@@ -4,9 +4,9 @@ const Footer = () => {
             <aside>
                 <h1 className="font-cal-sans text-3xl">marineli.tech</h1>
                 <p>
-                @2025. Pedro Marineli. All rights reserved.
+                @2025. Pedro Marineli. Todos os direitos reservados.
                 <br />
-                Icons from Bootstrap Icons and UI models from DaisyUI.
+                Ícones de Bootstrap e modelos de UI do DaisyUI.
                 </p>
             </aside>
             <nav>

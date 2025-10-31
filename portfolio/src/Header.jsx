@@ -1,7 +1,3 @@
-import Githublogo from './assets/github.svg'
-import Linkedinlogo from './assets/linkedin.svg'
-import Emaillogo from './assets/envelope-fill.svg'
-
 const Header = () => {
     return (
         <div className="navbar  bg-base-300 shadow-sm px-8 h-30">
