@@ -25,7 +25,7 @@ const Projects = () => {
                         </div>
                     </div>
                 </div>
-                <div className="card bg-base-100 w-96 shadow-sm carousel-item">
+                <div className="card bg-base-200  w-96 shadow-sm carousel-item">
                     <figure>
                         <img
                             src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
@@ -37,12 +37,17 @@ const Projects = () => {
                         <p>
                             A card component has a figure, a body part, and inside body there are title and actions parts
                         </p>
-                        <div className="card-actions justify-end">
-                            <button className="btn btn-primary">Buy Now</button>
+                        <div className="flex flex-row gap-2 justify-end">
+                            <div className="card-actions">
+                                <button className="btn btn-primary">Github</button>
+                            </div>
+                            <div className="card-actions">
+                                <button className="btn btn-primary">Demo video</button>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div className="card bg-base-100 w-96 shadow-sm carousel-item">
+                <div className="card bg-base-200  w-96 shadow-sm carousel-item">
                     <figure>
                         <img
                             src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
@@ -54,12 +59,17 @@ const Projects = () => {
                         <p>
                             A card component has a figure, a body part, and inside body there are title and actions parts
                         </p>
-                        <div className="card-actions justify-end">
-                            <button className="btn btn-primary">Buy Now</button>
+                        <div className="flex flex-row gap-2 justify-end">
+                            <div className="card-actions">
+                                <button className="btn btn-primary">Github</button>
+                            </div>
+                            <div className="card-actions">
+                                <button className="btn btn-primary">Demo video</button>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div className="card bg-base-100 w-96 shadow-sm carousel-item">
+                <div className="card bg-base-200  w-96 shadow-sm carousel-item">
                     <figure>
                         <img
                             src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
@@ -71,42 +81,13 @@ const Projects = () => {
                         <p>
                             A card component has a figure, a body part, and inside body there are title and actions parts
                         </p>
-                        <div className="card-actions justify-end">
-                            <button className="btn btn-primary">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-                <div className="card bg-base-100 w-96 shadow-sm carousel-item">
-                    <figure>
-                        <img
-                            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-                            alt="Shoes"
-                        />
-                    </figure>
-                    <div className="card-body">
-                        <h2 className="card-title">Card Title</h2>
-                        <p>
-                            A card component has a figure, a body part, and inside body there are title and actions parts
-                        </p>
-                        <div className="card-actions justify-end">
-                            <button className="btn btn-primary">Buy Now</button>
-                        </div>
-                    </div>
-                </div>
-                <div className="card bg-base-100 w-96 shadow-sm carousel-item">
-                    <figure>
-                        <img
-                            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-                            alt="Shoes"
-                        />
-                    </figure>
-                    <div className="card-body">
-                        <h2 className="card-title">Card Title</h2>
-                        <p>
-                            A card component has a figure, a body part, and inside body there are title and actions parts
-                        </p>
-                        <div className="card-actions justify-end">
-                            <button className="btn btn-primary">Buy Now</button>
+                        <div className="flex flex-row gap-2 justify-end">
+                            <div className="card-actions">
+                                <button className="btn btn-primary">Github</button>
+                            </div>
+                            <div className="card-actions">
+                                <button className="btn btn-primary">Demo video</button>
+                            </div>
                         </div>
                     </div>
                 </div>
