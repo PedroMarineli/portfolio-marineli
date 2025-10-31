@@ -1,7 +1,7 @@
 const Projects = () => {
     return (
         <div className="min-h-screen flex flex-col items-center p-8 gap-4 justify-center">
-            <h1 className="self-start text-4xl my-4">Projetos</h1>
+            <h1 className="self-center text-4xl my-4 md:self-start">Projetos</h1>
             <div className="carousel carousel-center rounded-box w-full space-x-10">
                 <div className="card bg-base-200  w-96 shadow-sm carousel-item">
                     <figure>
