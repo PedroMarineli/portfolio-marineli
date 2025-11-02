@@ -1,7 +1,7 @@
 const Work = () => {
     return (
         <ul className="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical min-h-screen flex flex-col items-center p-8 justify-center">
-            <h1 className="self-center text-4xl my-4 md:self-start my-10">Experiências</h1>
+            <h1 className="self-center text-4xl md:self-start my-30 mt-9">Experiências</h1>
             <li>
                 <div className="timeline-middle">
                 <svg
