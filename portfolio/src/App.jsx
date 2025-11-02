@@ -5,6 +5,16 @@ import Projects from './Projects';
 import Work from './Work';
 import AboutMe from './AboutMe';
 import Footer from './Footer';
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+    
+import { Flip } from "gsap/Flip";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import { TextPlugin } from "gsap/TextPlugin";
+
+gsap.registerPlugin(useGSAP,Flip,ScrollTrigger,ScrollSmoother,ScrollToPlugin,TextPlugin);
 
 const App = () => {
     return (

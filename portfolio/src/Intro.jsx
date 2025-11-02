@@ -1,15 +1,33 @@
 import introImage from './assets/intro.png'; 
+import { useRef } from 'react';
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
 
-const App = () => {
-     return (
-        <div className='[perspective:800px] preserve-3d m-8 md:overflow-clip md:m-0'>
-             <div className='flex flex-col items-center justify-center h-[93vh] bg-base-300 rounded-box text-amber-50 gap-4 rotate-x-[-80deg] '>
-                <img src={introImage} alt="intro picture" className='mask mask-squircle w-44'/>
-                <p className='text-2xl font-saira'>Software Engineer</p>
-            </div>
+const Intro = () => {
+  const container = useRef(null);
 
-         </div>
-    );
+  useGSAP(() => {
+    gsap.to(container.current, {
+      rotationX: -90,
+      scrollTrigger: {
+        trigger: container.current, 
+        start: 'top 1%',
+        end: 'bottom top',
+        scrub: true,
+      },
+      ease: 'sine.inOut',
+    });
+  
+  }, { scope: container });
+
+  return (
+    <div className='[perspective:800px] preserve-3d overflow-clip'> 
+      <div className='flex flex-col items-center justify-center h-[93vh] bg-base-300 rounded-box text-amber-50 gap-4 rotate-x-[0deg] m-8' ref={container}>
+        <img src={introImage} alt="intro picture" className='mask mask-squircle w-44'/>
+        <p className='text-2xl font-saira'>Software Engineer</p>
+      </div>
+    </div>
+  );
 };
 
-export default App;
+export default Intro;
