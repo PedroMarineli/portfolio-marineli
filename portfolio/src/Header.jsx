@@ -26,17 +26,12 @@
 
             gsap.to(".navbar", {
                 borderRadius: 20, 
+                height: "5rem",
                 scrollTrigger: {
                     trigger: header.current, 
                     start: 'top top',
                     end: "max",
-                    toggleActions: "play none none reverse",
-                    onLeave: () => {
-                        gsap.to(header.children, { autoAlpha: 0, duration: 0.3, ease: 'power1.in', borderRadius: 20});
-                    },
-                    onEnterBack: () => {
-                        gsap.to(header.children, { autoAlpha: 1, duration: 0.3, ease: 'power1.out', borderRadius: 20});
-                    }
+                    toggleActions: "play none none reverse"
                 },
                 ease: 'sine.inOut',
             });
