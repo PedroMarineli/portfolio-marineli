@@ -26,7 +26,7 @@ const Hero = () => {
                 })
                 .to(currentWord, { 
                     yPercent: -100, 
-                    duration: 0.4, 
+                    duration: 0.35, 
                     delay: 1, 
                     ease: "power2.in", 
                     onComplete: () => console.log("retirando a palavra:", currentWord.textContent)
@@ -35,7 +35,7 @@ const Hero = () => {
                     yPercent: 100 
                 }, {
                     yPercent: 0,
-                    duration: 0.8,
+                    duration: 1,
                     ease: "power2.out",
                     onComplete: () => console.log("colocando a palavra:", nextWord.textContent)
                 }, "<") 
@@ -54,7 +54,7 @@ const Hero = () => {
                     <h1 className="text-5xl font-bold">[avatar]</h1>
                     <p className="font-questrial text-2xl md:text-3xl">
                         Eu me especializo em {" "} <br />
-                        <span className="word-wrapper inline-block relative h-[1.2em] min-w-75 md:min-w-170 overflow-hidden align-bottom text-center text-red-400 text-3x1 md:text-4xl font-bold">
+                        <span className="inline-block relative h-7 md:h-10 min-w-75 md:min-w-170 overflow-hidden align-center md:align-bottom text-center text-red-400 text-3x1 md:text-4xl font-bold">
                             <span className="word block absolute top-0 left-0 w-full">
                                 Engenharia de software
                             </span>
