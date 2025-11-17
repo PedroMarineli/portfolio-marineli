@@ -52,7 +52,7 @@ const Hero = () => {
             <div className="hero-content text-center flex" ref={container}> 
                 <div className="flex flex-col gap-8">
                     <h1 className="text-5xl font-bold">[avatar]</h1>
-                    <p className="font-questrial text-2xl">
+                    <p className="font-questrial text-2xl md:text-3xl">
                         Eu me especializo em {" "} <br />
                         <span className="word-wrapper inline-block relative h-[1.2em] min-w-75 md:min-w-170 overflow-hidden align-bottom text-center text-red-400 text-3x1 md:text-4xl font-bold">
                             <span className="word block absolute top-0 left-0 w-full">
