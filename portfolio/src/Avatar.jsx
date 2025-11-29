@@ -1,38 +1,91 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState, useEffect } from 'react'
 import { useGLTF } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber' 
-import * as THREE from 'three' 
+import { useFrame } from '@react-three/fiber'
+import * as THREE from 'three'
 
 export function Avatar(props) {
-  const { nodes, materials } = useGLTF('/avatar.glb')
+  const { nodes, materials } = useGLTF('/penguin_avatar.glb')
+  
   const headRef = useRef()
+  const leftEyeRef = useRef()
+  const rightEyeRef = useRef()
+  const [blink, setBlink] = useState(false)
+
+  useEffect(() => {
+    let timeoutId;
+    const triggerBlink = () => {
+      const nextBlinkTime = Math.random() * 4000 + 2000; 
+
+      timeoutId = setTimeout(() => {
+        setBlink(true); 
+        setTimeout(() => {
+          setBlink(false); 
+          triggerBlink(); 
+        }, 150); 
+      }, nextBlinkTime);
+    };
+
+    triggerBlink();
+    return () => clearTimeout(timeoutId);
+  }, []);
 
   useFrame((state) => {
-    if (!headRef.current) return
+    if (!headRef.current || !leftEyeRef.current || !rightEyeRef.current) return
 
     const mouseX = state.mouse.x
     const mouseY = state.mouse.y
 
-    const targetRotationY = (mouseX * 0.5) + Math.PI
-    const targetRotationX = -mouseY * 0.5
+    const targetRotationY = (mouseX * 0.7) - (Math.PI / 2) 
+    const targetRotationX = -mouseY * 0.7
 
     headRef.current.rotation.y = THREE.MathUtils.lerp(headRef.current.rotation.y, targetRotationY, 0.1)
     headRef.current.rotation.x = THREE.MathUtils.lerp(headRef.current.rotation.x, targetRotationX, 0.1)
+
+    const targetScaleY = blink ? 0.02 : 0.124; 
+
+    leftEyeRef.current.scale.y = THREE.MathUtils.lerp(leftEyeRef.current.scale.y, targetScaleY, 0.4)
+    rightEyeRef.current.scale.y = THREE.MathUtils.lerp(rightEyeRef.current.scale.y, targetScaleY, 0.4)
+
+    leftEyeRef.current.scale.x = leftEyeRef.current.scale.z = 0.124
+    rightEyeRef.current.scale.x = rightEyeRef.current.scale.z = 0.124
   })
 
   return (
     <group {...props} dispose={null} ref={headRef}>
-      <group rotation={[-1.571, 0, 0]} scale={0.208}>
-        <mesh geometry={nodes.Plano_1.geometry} material={materials.Materiais} />
-        <mesh geometry={nodes.Plano_2.geometry} material={materials.Material} />
-        <mesh geometry={nodes.Plano_3.geometry} material={nodes.Plano_3.material} />
-        <mesh geometry={nodes.Plano_4.geometry} material={materials['Material.002']} />
-        <mesh geometry={nodes.Plano_5.geometry} material={materials['Materiais.005']} />
-        <mesh geometry={nodes.Plano_6.geometry} material={materials['Material.001']} />
-        <mesh geometry={nodes.Plano_7.geometry} material={materials['Materiais.001']} />
-      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cubo.geometry}
+        material={materials.bico} 
+        position={[0.832, -0.287, 0.168]}
+        scale={0.325}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cubo001.geometry}
+        material={materials.Materiais}
+      />
+      <mesh
+        ref={leftEyeRef}
+        castShadow
+        receiveShadow
+        geometry={nodes.Cubo002.geometry}
+        material={materials.olho}
+        position={[0.748, 0.106, 0.328]}
+        rotation={[0, 0, 0.122]}
+      />
+      <mesh
+        ref={rightEyeRef}
+        castShadow
+        receiveShadow
+        geometry={nodes.Cubo003.geometry}
+        material={materials.olho}
+        position={[0.748, 0.106, -0.356]}
+        rotation={[0, 0, 0.122]}
+      />
     </group>
   )
 }
 
-useGLTF.preload('/avatar.glb')
+useGLTF.preload('/penguin_avatar.glb')
