@@ -1,93 +1,104 @@
+import { useRef } from "react"; 
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger"; 
+
+gsap.registerPlugin(ScrollTrigger);
+
 const Projects = () => {
+    const containerRef = useRef();
+
+    useGSAP(() => {
+        gsap.from("h1", {
+            scrollTrigger: {
+                trigger: "h1",
+                start: "top 85%",
+            },
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out"
+        });
+
+        gsap.from(".card", {
+            scrollTrigger: {
+                trigger: ".carousel",
+                start: "top 75%",
+            },
+            y: 100, 
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2, 
+            ease: "back.out(1.7)" 
+        });
+
+    }, { scope: containerRef }); 
+
     return (
-        <div className="min-h-screen flex flex-col items-center p-8 gap-4 justify-center">
-            <h1 className="self-center text-4xl my-4 md:self-start">Projetos</h1>
-            <div className="carousel carousel-center rounded-box w-full space-x-10">
-                <div className="card bg-base-200  w-96 shadow-sm carousel-item">
+        <div ref={containerRef} className="min-h-screen flex flex-col items-center p-8 gap-4 justify-center">
+            
+            <h1 className="self-center text-4xl my-4 md:self-start ">Projetos</h1>
+            
+            <div className="carousel carousel-center rounded-box w-full space-x-10 p-4">
+                
+                <div className="card bg-base-200 w-96 shadow-xl carousel-item">
                     <figure>
-                        <img
-                            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-                            alt="Shoes"
-                        />
+                        <img src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp" alt="Shoes" />
                     </figure>
                     <div className="card-body">
-                        <h2 className="card-title">Card Title</h2>
-                        <p>
-                            A card component has a figure, a body part, and inside body there are title and actions parts
-                        </p>
-                        <div className="flex flex-row gap-2 justify-end">
-                            <div className="card-actions">
-                                <button className="btn btn-primary">Github</button>
-                            </div>
-                            <div className="card-actions">
-                                <button className="btn btn-primary">Demo video</button>
-                            </div>
+                        <h2 className="card-title">Projeto 1</h2>
+                        <p>Descrição do projeto aqui...</p>
+                        <div className="card-actions justify-end">
+                            <button className="btn btn-primary">Github</button>
                         </div>
                     </div>
                 </div>
-                <div className="card bg-base-200  w-96 shadow-sm carousel-item">
+
+                <div className="card bg-base-200 w-96 shadow-xl carousel-item">
                     <figure>
-                        <img
-                            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-                            alt="Shoes"
-                        />
+                        <img src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp" alt="Shoes" />
                     </figure>
                     <div className="card-body">
-                        <h2 className="card-title">Card Title</h2>
-                        <p>
-                            A card component has a figure, a body part, and inside body there are title and actions parts
-                        </p>
-                        <div className="flex flex-row gap-2 justify-end">
-                            <div className="card-actions">
-                                <button className="btn btn-primary">Github</button>
-                            </div>
-                            <div className="card-actions">
-                                <button className="btn btn-primary">Demo video</button>
-                            </div>
+                        <h2 className="card-title">Projeto 2</h2>
+                        <p>Descrição do projeto aqui...</p>
+                        <div className="card-actions justify-end">
+                            <button className="btn btn-primary">Github</button>
                         </div>
                     </div>
                 </div>
-                <div className="card bg-base-200  w-96 shadow-sm carousel-item">
+                <div className="card bg-base-200 w-96 shadow-xl carousel-item">
                     <figure>
-                        <img
-                            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-                            alt="Shoes"
-                        />
+                        <img src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp" alt="Shoes" />
                     </figure>
                     <div className="card-body">
-                        <h2 className="card-title">Card Title</h2>
-                        <p>
-                            A card component has a figure, a body part, and inside body there are title and actions parts
-                        </p>
-                        <div className="flex flex-row gap-2 justify-end">
-                            <div className="card-actions">
-                                <button className="btn btn-primary">Github</button>
-                            </div>
-                            <div className="card-actions">
-                                <button className="btn btn-primary">Demo video</button>
-                            </div>
+                        <h2 className="card-title">Projeto 3</h2>
+                        <p>Descrição do projeto aqui...</p>
+                        <div className="card-actions justify-end">
+                            <button className="btn btn-primary">Github</button>
                         </div>
                     </div>
                 </div>
-                <div className="card bg-base-200  w-96 shadow-sm carousel-item">
+                <div className="card bg-base-200 w-96 shadow-xl carousel-item">
                     <figure>
-                        <img
-                            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-                            alt="Shoes"
-                        />
+                        <img src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp" alt="Shoes" />
                     </figure>
                     <div className="card-body">
-                        <h2 className="card-title">Card Title</h2>
-                        <p>
-                            A card component has a figure, a body part, and inside body there are title and actions parts
-                        </p>
-                        <div className="flex flex-row gap-2 justify-end">
-                            <div className="card-actions">
-                                <button className="btn btn-primary">Github</button>
-                            </div>
-                            <div className="card-actions">
-                                <button className="btn btn-primary">Demo video</button>
-                            </div>
+                        <h2 className="card-title">Projeto 4</h2>
+                        <p>Descrição do projeto aqui...</p>
+                        <div className="card-actions justify-end">
+                            <button className="btn btn-primary">Github</button>
+                        </div>
+                    </div>
+                </div>
+                <div className="card bg-base-200 w-96 shadow-xl carousel-item">
+                    <figure>
+                        <img src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp" alt="Shoes" />
+                    </figure>
+                    <div className="card-body">
+                        <h2 className="card-title">Projeto 5</h2>
+                        <p>Descrição do projeto aqui...</p>
+                        <div className="card-actions justify-end">
+                            <button className="btn btn-primary">Github</button>
                         </div>
                     </div>
                 </div>
