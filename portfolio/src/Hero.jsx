@@ -24,7 +24,7 @@ const Hero = () => {
             tl.set(currentWord, { yPercent: 0 })
               .to(currentWord, { 
                   yPercent: -100, 
-                  duration: 0.6, 
+                  duration: 0.3, 
                   delay: 1, 
                   ease: "power2.in", 
               })
