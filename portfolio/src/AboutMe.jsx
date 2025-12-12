@@ -38,7 +38,7 @@ const AboutMe = () => {
                 trigger: ".content-wrapper",
                 start: "top 75%",
             },
-            x: 50, 
+            x: 10, 
             opacity: 0,
             duration: 1,
             stagger: 0.15, 

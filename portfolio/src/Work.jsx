@@ -56,7 +56,6 @@ const Work = () => {
                     </div>
                     <hr className="bg-primary"/>
                 </li>
-
                 <li className="timeline-item">
                     <hr className="bg-primary"/>
                     <div className="timeline-middle">
@@ -71,7 +70,7 @@ const Work = () => {
                             Atuei na automação de CI/CD, implementando e mantendo pipelines de Integração e Entrega Contínua com Jenkins. Utilizei serviços da AWS e trabalhei diretamente com Kubernetes (K8s).
                         </p>
                     </div>
-                    <hr />
+                    <hr className="bg-primary"/>
                 </li>
             </ul>
         </div>
