@@ -40,7 +40,7 @@ const Hero = () => {
     return (
         <div className="hero min-h-screen relative overflow-hidden">
             <div className="absolute inset-0 w-full h-full z-0">
-                <Canvas camera={{ position: [0, 0, 5], fov: 35 }}>
+                <Canvas camera={{ position: [0, 0, 5], fov: 35}} eventSource={document.body} eventPrefix="client">
                     <ambientLight intensity={3.6} />
                     <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1} />
                     <pointLight position={[-10, -10, -10]} intensity={0.5} />
