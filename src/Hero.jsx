@@ -2,7 +2,7 @@
 
 import { Canvas } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
-import { Avatar } from './Avatar'; // Verifique se o caminho está certo
+import { Avatar } from './Avatar'; 
 
 const Hero = () => {
     
