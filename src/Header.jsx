@@ -59,10 +59,10 @@
 
                     <div className="navbar-center hidden lg:flex">
                         <ul className="menu menu-horizontal px-1 gap-6 text-lg">
-                            <li><a>Home</a></li>
-                            <li><a>Projects</a></li>
-                            <li><a>Work</a></li>
-                            <li><a>About me</a></li>
+                            <li className="cursor-target"><a>Home</a></li>
+                            <li className="cursor-target"><a>Projects</a></li>
+                            <li className="cursor-target"><a>Work</a></li>
+                            <li className="cursor-target"><a>About me</a></li>
                         </ul>
                     </div>
 

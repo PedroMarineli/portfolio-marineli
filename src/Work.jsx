@@ -69,7 +69,7 @@ const Work = () => {
                         </svg>
                     </div>
                     <div className="timeline-end mb-10 p-4">
-                        <time className="font-mono italic opacity-70">2025 — Presente</time>
+                        <time className="font-mono italic opacity-70">2025</time>
                         <div className="text-xl font-bold text-primary mt-1">Estagiário em Cloud & DevSecOps <span className="text-sm opacity-70 font-normal">@ Compass UOL</span></div>
                         <p className="mt-2 text-sm md:text-base leading-relaxed">
                             Atuação na <strong>automação de ciclos de entrega (CI/CD)</strong> e modernização de aplicações. Desenvolvimento de pipelines robustos com Jenkins, orquestração de containers com <strong>Kubernetes (K8s)</strong> e provisionamento de recursos em nuvem utilizando serviços <strong>AWS</strong>, seguindo as melhores práticas de segurança e escalabilidade.

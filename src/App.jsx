@@ -5,9 +5,10 @@ import Projects from './Projects';
 import Work from './Work';
 import AboutMe from './AboutMe';
 import Footer from './Footer';
+import TargetCursor from './TargetCursor';
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-    
+
 import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
@@ -19,7 +20,7 @@ gsap.registerPlugin(useGSAP,Flip,ScrollTrigger,ScrollSmoother,ScrollToPlugin,Tex
 
 const App = () => {
     return (
-        <>
+        <>  
         <Intro />
         <Header />
         <Hero />
@@ -27,6 +28,11 @@ const App = () => {
         <Work />
         <AboutMe />
         <Footer />
+        <TargetCursor 
+        spinDuration={2}
+        hideDefaultCursor={true}
+        parallaxOn={true}
+        />
         </>
     );
 };
