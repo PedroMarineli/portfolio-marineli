@@ -59,7 +59,7 @@ const AboutMe = () => {
                 
                 <div className='flex flex-col gap-2 text-center md:text-left'>
                     <h2 className='text-3xl font-bold about-text-item'>Pedro Henrique Marineli de Oliveira</h2>
-                    <h3 className='text-sm about-text-item text-primary font-semibold uppercase tracking-widest'>Cloud & DevSecOps</h3>
+                    <h3 className='text-sm about-text-item text-primary font-semibold uppercase tracking-widest'>AI Enginner</h3>
                     
                     <div className='gap-4 flex flex-col mt-4'>
                         <p className='text-lg md:text-xl text-justify about-text-item'>

@@ -28,10 +28,10 @@ const Intro = () => {
   }, { scope: container });
 
   return (
-    <div className='[perspective:800px] preserve-3d overflow-clip'> 
-      <div className='flex flex-col items-center justify-center h-[93vh] bg-base-300 rounded-box text-amber-50 gap-4 rotate-x-[0deg] m-8' ref={container}>
+    <div className='perspective-midrange preserve-3d overflow-clip'> 
+      <div className='flex flex-col items-center justify-center h-[93vh] bg-base-300 rounded-box text-amber-50 gap-4 rotate-x-0 m-8' ref={container}>
         <img src={introImage} alt="intro picture" className='mask mask-squircle w-44'/>
-        <p className='text-2xl font-saira' ref={text}>Cloud & DevSecOps</p>
+        <p className='text-2xl font-saira' ref={text}>AI Enginner</p>
       </div>
     </div>
   );

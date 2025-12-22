@@ -54,7 +54,7 @@
                                 <li><a>About me</a></li>
                             </ul>
                         </div>
-                        <a className="text-3xl font-cal-sans">marineli.tech</a>
+                        <a className="text-3xl font-cal-sans font-bold">marineli.tech</a>
                     </div>
 
                     <div className="navbar-center hidden lg:flex">
