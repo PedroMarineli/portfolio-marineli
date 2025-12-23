@@ -42,13 +42,17 @@ const Footer = () => {
     return (
         <footer ref={footerRef} className="footer sm:footer-horizontal text-base-content p-10 bg-base-300">
             <aside>
-                <h1 className="font-cal-sans text-3xl font-bold">marineli.tech</h1>
-                <p>
-                    @2025. Pedro Marineli. Todos os direitos reservados.
-                    <br />
-                    Ícones de Bootstrap e modelos de UI do DaisyUI.
-                </p>
-            </aside>
+            <h1 className="font-cal-sans text-3xl font-bold">marineli.tech</h1>
+            <p>
+                @2025. Pedro Marineli. Todos os direitos reservados.
+            </p>
+            <div className="flex flex-wrap gap-2 mt-2 items-center">
+                <span className="text-xs opacity-60">Desenvolvido com:</span>
+                <div className="badge badge-xs badge-neutral">React</div>
+                <div className="badge badge-xs badge-neutral">Three.js</div>
+                <div className="badge badge-xs badge-neutral">Tailwind</div>
+            </div>
+        </aside>
             
             <nav>
                 <h6 className="footer-title opacity-60">NAVEGAÇÃO</h6>

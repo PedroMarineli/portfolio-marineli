@@ -43,13 +43,27 @@ const Projects = () => {
             
             <div className="carousel carousel-center rounded-box w-full space-x-10 p-4">
                 
-                <div className="card bg-base-200 w-96 shadow-xl carousel-item">
+                <div className="card bg-base-200 shadow-xl carousel-item w-full md:w-96">
                     <figure>
-                        <img src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp" alt="Shoes" />
+                        {/* Adicionei w-full e object-cover para garantir que a imagem se ajuste bem */}
+                        <img 
+                            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp" 
+                            alt="Shoes" 
+                            className="w-full object-cover h-48" 
+                        />
                     </figure>
                     <div className="card-body">
-                        <h2 className="card-title">Projeto 1</h2>
+                        <h2 className="card-title">
+                            Atena ERP
+                            <div className="badge badge-secondary">novo</div>
+                        </h2>
                         <p>Descrição do projeto aqui...</p>
+                        
+                        <div className="card-actions justify-start mt-2">
+                            <div className="badge badge-outline">Java</div>
+                            <div className="badge badge-outline">Spring</div>
+                        </div>
+
                         <div className="card-actions justify-end">
                             <button className="btn btn-primary cursor-target">Github</button>
                         </div>

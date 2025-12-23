@@ -55,6 +55,11 @@ const Work = () => {
                         <p className="mt-2 text-sm md:text-base leading-relaxed">
                             Focado na <strong>sustentação de infraestrutura crítica</strong> e continuidade de negócios. Responsável pelo gerenciamento de incidentes de hardware e software, otimização de sistemas operacionais e garantia de disponibilidade do parque tecnológico para os departamentos da organização.
                         </p>
+                        <div className="flex flex-wrap gap-2 mt-3 md:justify-end">
+                            <div className="badge badge-ghost badge-sm">Hardware</div>
+                            <div className="badge badge-ghost badge-sm">Windows Server</div>
+                            <div className="badge badge-ghost badge-sm">Redes</div>
+                        </div>
                     </div>
                     <hr className="bg-primary"/>
                 </li>
@@ -72,6 +77,12 @@ const Work = () => {
                         <p className="mt-2 text-sm md:text-base leading-relaxed">
                             Atuação na <strong>automação de ciclos de entrega (CI/CD)</strong> e modernização de aplicações. Desenvolvimento de pipelines robustos com Jenkins, orquestração de containers com <strong>Kubernetes (K8s)</strong> e provisionamento de recursos em nuvem utilizando serviços <strong>AWS</strong>, seguindo as melhores práticas de segurança e escalabilidade.
                         </p>
+                        <div className="flex flex-wrap gap-2 mt-3">
+                            <div className="badge badge-primary badge-outline">AWS</div>
+                            <div className="badge badge-primary badge-outline">Kubernetes</div>
+                            <div className="badge badge-primary badge-outline">Jenkins</div>
+                            <div className="badge badge-primary badge-outline">Linux</div>
+                        </div>
                     </div>
                 </li>
             </ul>
