@@ -35,7 +35,7 @@ const Projects = () => {
     }, { scope: containerRef }); 
 
     return (
-        <div ref={containerRef} className="min-h-screen flex flex-col items-center p-8 gap-4 justify-center">
+        <div ref={containerRef} className="min-h-screen flex flex-col items-center p-8 gap-4 justify-center" id="projects">
             
             <h1 className="text-4xl font-bold mb-8 self-start border-l-4 border-primary pl-4">
                 Projetos
@@ -51,7 +51,7 @@ const Projects = () => {
                         <h2 className="card-title">Projeto 1</h2>
                         <p>Descrição do projeto aqui...</p>
                         <div className="card-actions justify-end">
-                            <button className="btn btn-primary">Github</button>
+                            <button className="btn btn-primary cursor-target">Github</button>
                         </div>
                     </div>
                 </div>

@@ -48,7 +48,7 @@ const AboutMe = () => {
     }, { scope: containerRef });
 
     return (
-        <div ref={containerRef} className='flex flex-col items-center justify-center min-h-screen p-8 gap-4 my-30 md:my-2'>
+        <div ref={containerRef} className='flex flex-col items-center justify-center min-h-screen p-8 gap-4 my-30 md:my-2' id="about">
             
             <h1 className="text-4xl font-bold mb-8 self-start border-l-4 border-primary pl-4 about-title">
                 Sobre mim

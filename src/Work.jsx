@@ -35,7 +35,7 @@ const Work = () => {
     }, { scope: containerRef });
 
     return (
-        <div ref={containerRef} className="min-h-screen flex flex-col items-center justify-center p-8 bg-base-100">
+        <div ref={containerRef} className="min-h-screen flex flex-col items-center justify-center p-8 bg-base-100" id="work">
             
             <h1 className="text-4xl font-bold mb-16 self-start border-l-4 border-primary pl-4">
                 Trajetória Profissional
@@ -43,7 +43,6 @@ const Work = () => {
 
             <ul className="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical timeline-container max-w-5xl">
                 
-                {/* Experiência 1: Suporte */}
                 <li className="timeline-item">
                     <div className="timeline-middle">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5 text-primary">
@@ -60,7 +59,6 @@ const Work = () => {
                     <hr className="bg-primary"/>
                 </li>
 
-                {/* Experiência 2: Cloud & DevSecOps */}
                 <li className="timeline-item">
                     <hr className="bg-primary"/>
                     <div className="timeline-middle">

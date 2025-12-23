@@ -7,7 +7,7 @@ import { Avatar } from './Avatar';
 const Hero = () => {
     
     return (
-        <div className="hero min-h-screen relative overflow-hidden">
+        <div className="hero min-h-screen relative overflow-hidden" id='home'>
             <div className="absolute inset-0 w-full h-full z-0">
                 <Canvas camera={{ position: [0, 0, 5], fov: 35}} eventSource={document.body} eventPrefix="client">
                     <ambientLight intensity={2} />
@@ -24,7 +24,7 @@ const Hero = () => {
 
             <div className="hero-content text-center z-10 relative pointer-events-none"> 
                 <div className="flex flex-col gap-8 items-center w-full">
-                    <div className="h-[300px] w-full"></div>
+                    <div className="h-75 w-full"></div>
                     <div className="pointer-events-auto"> 
                         <p className="font-questrial text-2xl md:text-3xl drop-shadow-md">
                             Eu me especializo em <br />

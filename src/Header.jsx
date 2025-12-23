@@ -1,6 +1,6 @@
     import { useGSAP } from "@gsap/react";
     import { isValidElement, useRef } from "react";
-    import { gsap } from "gsap"; // Import gsap
+    import { gsap } from "gsap"; 
 
     const Header = () => {
         const header = useRef(null);
@@ -48,21 +48,21 @@
                             <ul
                                 tabIndex={0}
                                 className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow">
-                                <li><a>Home</a></li>
-                                <li><a>Projects</a></li>
-                                <li><a>Work</a></li>
-                                <li><a>About me</a></li>
+                                <li><a href="#home">Principal</a></li>
+                                <li><a href="#projects">Projetos</a></li>
+                                <li><a href="#work">Experiência</a></li>
+                                <li><a href="#about">Sobre mim</a></li>
                             </ul>
                         </div>
                         <a className="text-3xl font-cal-sans font-bold">marineli.tech</a>
                     </div>
 
                     <div className="navbar-center hidden lg:flex">
-                        <ul className="menu menu-horizontal px-1 gap-6 text-lg">
-                            <li className="cursor-target"><a>Home</a></li>
-                            <li className="cursor-target"><a>Projects</a></li>
-                            <li className="cursor-target"><a>Work</a></li>
-                            <li className="cursor-target"><a>About me</a></li>
+                        <ul className="menu-horizontal px-1 gap-6 text-lg">
+                            <li className="cursor-target"><a href="#home">Principal</a></li>
+                            <li className="cursor-target "><a href="#projects">Projetos</a></li>
+                            <li className="cursor-target "><a href="#work">Experiência</a></li>
+                            <li className="cursor-target "><a href="#about">Sobre mim</a></li>
                         </ul>
                     </div>
 
