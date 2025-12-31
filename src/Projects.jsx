@@ -3,12 +3,14 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROJECTS_DATA } from "./data/projects";
+import { useLanguage } from "./context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Projects = () => {
     const containerRef = useRef();
     const sliderRef = useRef();
+    const { t, language } = useLanguage();
 
     useGSAP(() => {
         gsap.from("h1", {
@@ -44,7 +46,7 @@ const Projects = () => {
         <div ref={containerRef} className="min-h-screen flex flex-col items-center p-8 gap-4 justify-center overflow-hidden" id="projects">
             
             <h1 className="text-4xl font-bold mb-8 self-start border-l-4 border-primary pl-4">
-                Projetos
+                {t.projects.title}
             </h1>
             
             <div className="w-full overflow-hidden mask-image-gradient">
@@ -68,7 +70,7 @@ const Projects = () => {
                                     {project.title}
                                     {project.badge && <div className="badge badge-secondary">{project.badge}</div>}
                                 </h2>
-                                <p>{project.desc}</p>
+                                <p>{project.desc[language]}</p>
                                 
                                 <div className="card-actions justify-start mt-2">
                                     {project.tags.map(tag => (

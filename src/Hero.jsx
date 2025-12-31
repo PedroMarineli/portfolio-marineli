@@ -5,8 +5,10 @@ import { Canvas } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
 import { Avatar } from './Avatar'; 
 import Loader from './Loader';
+import { useLanguage } from './context/LanguageContext';
 
 const Hero = () => {
+    const { t } = useLanguage();
     
     return (
         <div className="hero min-h-screen relative overflow-hidden" id='home'>
@@ -31,18 +33,15 @@ const Hero = () => {
                     <div className="h-75 w-full"></div>
                     <div className="pointer-events-auto"> 
                         <p className="font-questrial text-2xl md:text-3xl drop-shadow-md">
-                            Eu me especializo em <br />
+                            {t.hero.specialize} <br />
                             <span className="text-rotate duration-7000 font-bold">
                                 <span className="justify-items-center">
-                                    <span>Amazon Web Services</span>
-                                    <span>CI/CD</span>
-                                    <span>Kubernetes</span>
-                                    <span>DevSecOps</span>
-                                    <span>Monitoramento</span>
-                                    <span>Automação</span>
+                                    {t.hero.skills.map((skill, index) => (
+                                        <span key={index}>{skill}</span>
+                                    ))}
                                 </span>
                             </span>
-                            <br />para levar seu projeto ao próximo nível.
+                            <br />{t.hero.nextLevel}
                         </p>
                     </div>
                 </div>

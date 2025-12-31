@@ -2,9 +2,12 @@ import { useGSAP } from "@gsap/react";
 import { isValidElement, useRef } from "react";
 import { gsap } from "gsap"; 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "./context/LanguageContext";
 
 const Header = () => {
         const header = useRef(null);
+        const { t, language, toggleLanguage } = useLanguage();
+
         useGSAP(() => {
             gsap.to(header.current, {
                 padding: 25, 
@@ -63,10 +66,10 @@ const Header = () => {
                             <ul
                                 tabIndex={0}
                                 className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow">
-                                <li><a href="#home">Principal</a></li>
-                                <li><a href="#projects">Projetos</a></li>
-                                <li><a href="#work">Experiência</a></li>
-                                <li><a href="#about">Sobre mim</a></li>
+                                <li><a href="#home">{t.header.home}</a></li>
+                                <li><a href="#projects">{t.header.projects}</a></li>
+                                <li><a href="#work">{t.header.experience}</a></li>
+                                <li><a href="#about">{t.header.about}</a></li>
                             </ul>
                         </div>
                         <a className="text-3xl font-cal-sans font-bold">marineli.tech</a>
@@ -74,14 +77,21 @@ const Header = () => {
 
                     <div className="navbar-center hidden lg:flex">
                         <ul className="menu-horizontal px-1 gap-6 text-lg">
-                            <li className="cursor-target"><a href="#home">Principal</a></li>
-                            <li className="cursor-target "><a href="#projects">Projetos</a></li>
-                            <li className="cursor-target "><a href="#work">Experiência</a></li>
-                            <li className="cursor-target "><a href="#about">Sobre mim</a></li>
+                            <li className="cursor-target"><a href="#home">{t.header.home}</a></li>
+                            <li className="cursor-target "><a href="#projects">{t.header.projects}</a></li>
+                            <li className="cursor-target "><a href="#work">{t.header.experience}</a></li>
+                            <li className="cursor-target "><a href="#about">{t.header.about}</a></li>
                         </ul>
                     </div>
 
-                    <div className="navbar-end"></div>
+                    <div className="navbar-end">
+                        <button 
+                            onClick={toggleLanguage} 
+                            className="btn btn-ghost btn-sm font-bold cursor-target"
+                        >
+                            {language === 'pt' ? 'EN' : 'PT'}
+                        </button>
+                    </div>
                 </div>
             </div>
             

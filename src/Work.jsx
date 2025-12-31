@@ -2,11 +2,13 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "./context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Work = () => {
     const containerRef = useRef();
+    const { t } = useLanguage();
 
     useGSAP(() => {
         gsap.from("h1", {
@@ -38,7 +40,7 @@ const Work = () => {
         <div ref={containerRef} className="min-h-screen flex flex-col items-center justify-center p-8 bg-base-100" id="work">
             
             <h1 className="text-4xl font-bold mb-16 self-start border-l-4 border-primary pl-4">
-                Trajetória Profissional
+                {t.work.title}
             </h1>
 
             <ul className="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical timeline-container max-w-5xl">
@@ -58,14 +60,12 @@ const Work = () => {
                             </div>
                             <div className="flex-1 md:order-2">
                                 <time className="font-mono italic opacity-70">2023 — 2025</time>
-                                <div className="text-xl font-bold text-primary mt-1">Analista de Suporte e Infraestrutura</div>
-                                <p className="mt-2 text-sm md:text-base leading-relaxed">
-                                    Focado na <strong>sustentação de infraestrutura crítica</strong> e continuidade de negócios. Responsável pelo gerenciamento de incidentes de hardware e software, otimização de sistemas operacionais e garantia de disponibilidade do parque tecnológico para os departamentos da organização.
-                                </p>
+                                <div className="text-xl font-bold text-primary mt-1">{t.work.role1}</div>
+                                <p className="mt-2 text-sm md:text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: t.work.desc1 }}></p>
                                 <div className="flex flex-wrap gap-2 mt-3 md:justify-end">
-                                    <div className="badge badge-ghost badge-sm">Hardware</div>
+                                    <div className="badge badge-ghost badge-sm">{t.work.tags.hardware}</div>
                                     <div className="badge badge-ghost badge-sm">Windows Server</div>
-                                    <div className="badge badge-ghost badge-sm">Redes</div>
+                                    <div className="badge badge-ghost badge-sm">{t.work.tags.networks}</div>
                                 </div>
                             </div>
                         </div>
@@ -89,10 +89,8 @@ const Work = () => {
                             </div>
                             <div className="flex-1 md:order-1">
                                 <time className="font-mono italic opacity-70">2025</time>
-                                <div className="text-xl font-bold text-primary mt-1">Estagiário em Cloud & DevSecOps <span className="text-sm opacity-70 font-normal">@ Compass UOL</span></div>
-                                <p className="mt-2 text-sm md:text-base leading-relaxed">
-                                    Atuação na <strong>automação de ciclos de entrega (CI/CD)</strong> e modernização de aplicações. Desenvolvimento de pipelines robustos com Jenkins, orquestração de containers com <strong>Kubernetes (K8s)</strong> e provisionamento de recursos em nuvem utilizando serviços <strong>AWS</strong>, seguindo as melhores práticas de segurança e escalabilidade.
-                                </p>
+                                <div className="text-xl font-bold text-primary mt-1">{t.work.role2} <span className="text-sm opacity-70 font-normal">@ Compass UOL</span></div>
+                                <p className="mt-2 text-sm md:text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: t.work.desc2 }}></p>
                                 <div className="flex flex-wrap gap-2 mt-3">
                                     <div className="badge badge-primary badge-outline">AWS</div>
                                     <div className="badge badge-primary badge-outline">Kubernetes</div>

@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "./context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,6 +11,7 @@ const Footer = () => {
     const footerRef = useRef();
     const form = useRef();
     const [status, setStatus] = useState("");
+    const { t } = useLanguage();
 
     const sendEmail = (e) => {
         e.preventDefault();
@@ -66,10 +68,10 @@ const Footer = () => {
             <aside>
             <h1 className="font-cal-sans text-3xl font-bold">marineli.tech</h1>
             <p>
-                @2025. Pedro Marineli. Todos os direitos reservados.
+                @2025. Pedro Marineli. {t.footer.rights}
             </p>
             <div className="flex flex-wrap gap-2 mt-2 items-center">
-                <span className="text-xs opacity-60">Desenvolvido com:</span>
+                <span className="text-xs opacity-60">{t.footer.developedWith}</span>
                 <div className="badge badge-xs badge-neutral">React</div>
                 <div className="badge badge-xs badge-neutral">Three.js</div>
                 <div className="badge badge-xs badge-neutral">Tailwind</div>
@@ -77,27 +79,27 @@ const Footer = () => {
         </aside>
             
             <nav>
-                <h6 className="footer-title opacity-60">NAVEGAÇÃO</h6>
-                <a className="link link-hover cursor-target" href="#home">Principal</a>
-                <a className="link link-hover cursor-target" href="#projects">Projetos</a>
-                <a className="link link-hover cursor-target" href="#work">Experiências</a>
-                <a className="link link-hover cursor-target" href="#about">Sobre mim</a>
+                <h6 className="footer-title opacity-60">{t.footer.navigation}</h6>
+                <a className="link link-hover cursor-target" href="#home">{t.header.home}</a>
+                <a className="link link-hover cursor-target" href="#projects">{t.header.projects}</a>
+                <a className="link link-hover cursor-target" href="#work">{t.header.experience}</a>
+                <a className="link link-hover cursor-target" href="#about">{t.header.about}</a>
             </nav>
             
             <form ref={form} onSubmit={sendEmail} className="flex flex-col gap-2 w-full max-w-xs">
-                <h6 className="footer-title opacity-60">CONTATO</h6>
-                <input type="text" name="user_name" placeholder="Nome" className="input input-bordered input-sm w-full" required />
-                <input type="email" name="user_email" placeholder="Email" className="input input-bordered input-sm w-full" required />
-                <textarea name="message" placeholder="Mensagem" className="textarea textarea-bordered textarea-sm w-full" required></textarea>
+                <h6 className="footer-title opacity-60">{t.footer.contact}</h6>
+                <input type="text" name="user_name" placeholder={t.footer.name} className="input input-bordered input-sm w-full" required />
+                <input type="email" name="user_email" placeholder={t.footer.email} className="input input-bordered input-sm w-full" required />
+                <textarea name="message" placeholder={t.footer.message} className="textarea textarea-bordered textarea-sm w-full" required></textarea>
                 <button type="submit" className="btn btn-primary btn-sm cursor-target" disabled={status === "sending"}>
-                    {status === "sending" ? "Enviando..." : "Enviar"}
+                    {status === "sending" ? t.footer.sending : t.footer.send}
                 </button>
-                {status === "success" && <p className="text-success text-xs">Mensagem enviada com sucesso!</p>}
-                {status === "error" && <p className="text-error text-xs">Erro ao enviar. Tente novamente.</p>}
+                {status === "success" && <p className="text-success text-xs">{t.footer.success}</p>}
+                {status === "error" && <p className="text-error text-xs">{t.footer.error}</p>}
             </form>
             
             <nav>
-                <h6 className="footer-title opacity-60">Social</h6>
+                <h6 className="footer-title opacity-60">{t.footer.social}</h6>
                 <div className="grid grid-flow-col gap-4">
                     <a href="https://github.com/PedroMarineli" target="_blank" rel="noopener noreferrer" className="cursor-target social-icon hover:text-primary transition-colors hover:scale-110 transform duration-200">
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" className="bi bi-github" viewBox="0 0 16 16">
