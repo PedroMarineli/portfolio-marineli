@@ -54,7 +54,7 @@ const Projects = () => {
                     {[...PROJECTS_DATA, ...PROJECTS_DATA].map((project, index) => (
                         <div 
                             key={`${project.id}-${index}`} 
-                            className="card bg-base-200 shadow-xl w-[300px] md:w-96 flex-shrink-0"
+                            className="card bg-base-200 shadow-xl w-75 md:w-96 shrink-0"
                         >
                             <figure>
                                 <img 
