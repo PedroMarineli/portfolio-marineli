@@ -1,8 +1,9 @@
-    import { useGSAP } from "@gsap/react";
-    import { isValidElement, useRef } from "react";
-    import { gsap } from "gsap"; 
+import { useGSAP } from "@gsap/react";
+import { isValidElement, useRef } from "react";
+import { gsap } from "gsap"; 
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-    const Header = () => {
+const Header = () => {
         const header = useRef(null);
         useGSAP(() => {
             gsap.to(header.current, {
@@ -34,6 +35,20 @@
                     toggleActions: "play none none reverse"
                 },
                 ease: 'sine.inOut',
+            });
+
+            const links = header.current.querySelectorAll("a[href^='#']");
+            links.forEach(link => {
+                const targetId = link.getAttribute("href");
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    ScrollTrigger.create({
+                        trigger: targetSection,
+                        start: "top center",
+                        end: "bottom center",
+                        toggleClass: { targets: link, className: "text-primary" }
+                    });
+                }
             });
         }, { scope: header });
 
