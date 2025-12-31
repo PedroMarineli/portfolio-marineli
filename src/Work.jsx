@@ -50,15 +50,24 @@ const Work = () => {
                         </svg>
                     </div>
                     <div className="timeline-start mb-10 md:text-end p-4">
-                        <time className="font-mono italic opacity-70">2023 — 2025</time>
-                        <div className="text-xl font-bold text-primary mt-1">Analista de Suporte e Infraestrutura</div>
-                        <p className="mt-2 text-sm md:text-base leading-relaxed">
-                            Focado na <strong>sustentação de infraestrutura crítica</strong> e continuidade de negócios. Responsável pelo gerenciamento de incidentes de hardware e software, otimização de sistemas operacionais e garantia de disponibilidade do parque tecnológico para os departamentos da organização.
-                        </p>
-                        <div className="flex flex-wrap gap-2 mt-3 md:justify-end">
-                            <div className="badge badge-ghost badge-sm">Hardware</div>
-                            <div className="badge badge-ghost badge-sm">Windows Server</div>
-                            <div className="badge badge-ghost badge-sm">Redes</div>
+                        <div className="flex flex-col md:flex-row items-center md:items-start gap-4 md:justify-end">
+                            <div className="avatar shrink-0 md:order-1">
+                                <div className="w-16 rounded-xl bg-base-200 p-2">
+                                    <img src="https://img.icons8.com/fluency/96/server.png" alt="Infra Logo" />
+                                </div>
+                            </div>
+                            <div className="flex-1 md:order-2">
+                                <time className="font-mono italic opacity-70">2023 — 2025</time>
+                                <div className="text-xl font-bold text-primary mt-1">Analista de Suporte e Infraestrutura</div>
+                                <p className="mt-2 text-sm md:text-base leading-relaxed">
+                                    Focado na <strong>sustentação de infraestrutura crítica</strong> e continuidade de negócios. Responsável pelo gerenciamento de incidentes de hardware e software, otimização de sistemas operacionais e garantia de disponibilidade do parque tecnológico para os departamentos da organização.
+                                </p>
+                                <div className="flex flex-wrap gap-2 mt-3 md:justify-end">
+                                    <div className="badge badge-ghost badge-sm">Hardware</div>
+                                    <div className="badge badge-ghost badge-sm">Windows Server</div>
+                                    <div className="badge badge-ghost badge-sm">Redes</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <hr className="bg-primary"/>
@@ -72,16 +81,25 @@ const Work = () => {
                         </svg>
                     </div>
                     <div className="timeline-end mb-10 p-4">
-                        <time className="font-mono italic opacity-70">2025</time>
-                        <div className="text-xl font-bold text-primary mt-1">Estagiário em Cloud & DevSecOps <span className="text-sm opacity-70 font-normal">@ Compass UOL</span></div>
-                        <p className="mt-2 text-sm md:text-base leading-relaxed">
-                            Atuação na <strong>automação de ciclos de entrega (CI/CD)</strong> e modernização de aplicações. Desenvolvimento de pipelines robustos com Jenkins, orquestração de containers com <strong>Kubernetes (K8s)</strong> e provisionamento de recursos em nuvem utilizando serviços <strong>AWS</strong>, seguindo as melhores práticas de segurança e escalabilidade.
-                        </p>
-                        <div className="flex flex-wrap gap-2 mt-3">
-                            <div className="badge badge-primary badge-outline">AWS</div>
-                            <div className="badge badge-primary badge-outline">Kubernetes</div>
-                            <div className="badge badge-primary badge-outline">Jenkins</div>
-                            <div className="badge badge-primary badge-outline">Linux</div>
+                        <div className="flex flex-col md:flex-row items-center md:items-start gap-4">
+                            <div className="avatar shrink-0 md:order-2">
+                                <div className="w-16 rounded-xl bg-base-200 p-2">
+                                    <img src="https://img.icons8.com/fluency/96/server.png" alt="Compass UOL Logo" />
+                                </div>
+                            </div>
+                            <div className="flex-1 md:order-1">
+                                <time className="font-mono italic opacity-70">2025</time>
+                                <div className="text-xl font-bold text-primary mt-1">Estagiário em Cloud & DevSecOps <span className="text-sm opacity-70 font-normal">@ Compass UOL</span></div>
+                                <p className="mt-2 text-sm md:text-base leading-relaxed">
+                                    Atuação na <strong>automação de ciclos de entrega (CI/CD)</strong> e modernização de aplicações. Desenvolvimento de pipelines robustos com Jenkins, orquestração de containers com <strong>Kubernetes (K8s)</strong> e provisionamento de recursos em nuvem utilizando serviços <strong>AWS</strong>, seguindo as melhores práticas de segurança e escalabilidade.
+                                </p>
+                                <div className="flex flex-wrap gap-2 mt-3">
+                                    <div className="badge badge-primary badge-outline">AWS</div>
+                                    <div className="badge badge-primary badge-outline">Kubernetes</div>
+                                    <div className="badge badge-primary badge-outline">Jenkins</div>
+                                    <div className="badge badge-primary badge-outline">Linux</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </li>
