@@ -72,13 +72,13 @@ const AboutMe = () => {
                     </div>
 
                     <div className='gap-4 flex flex-col mt-4'>
-                        <p className='text-lg md:text-xl text-justify about-text-item'>
+                        <p className='text-lg md:text-xl text-pretty about-text-item'>
                             Desenvolvedor focado na criação de soluções de software resilientes, escaláveis e seguras. Graduando em Análise e Desenvolvimento de Sistemas pela FATEC, possuo sólida base técnica no desenvolvimento Full-stack, com domínio do ecossistema Java (Spring Boot) e JavaScript (React/Next.js).
                         </p>
-                        <p className='text-lg md:text-xl text-justify about-text-item'>
+                        <p className='text-lg md:text-xl text-pretty about-text-item'>
                             Minha trajetória na Compass UOL consolidou minha atuação na cultura DevSecOps, onde atuei com a automação de pipelines CI/CD via Jenkins e orquestração de containers com Kubernetes em ambientes de alta disponibilidade. Como AWS Certified Cloud Practitioner, aplico as melhores práticas de nuvem para garantir eficiência e integridade em todo o ciclo de vida do software.
                         </p>
-                        <p className='text-lg md:text-xl text-justify about-text-item'>
+                        <p className='text-lg md:text-xl text-pretty about-text-item'>
                             Atualmente, busco novos desafios onde eu possa integrar inteligência de infraestrutura ao desenvolvimento de aplicações, resolvendo problemas complexos por meio de automação e arquiteturas modernas. Vamos construir algo incrível juntos?
                         </p>
                     </div>
