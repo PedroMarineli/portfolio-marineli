@@ -1,5 +1,6 @@
 import Intro from './Intro';
 import Header from './Header';
+import ProgressBar from './ProgressBar';
 import Hero from './Hero';
 import Projects from './Projects';
 import Work from './Work';
@@ -21,6 +22,7 @@ gsap.registerPlugin(useGSAP,Flip,ScrollTrigger,ScrollSmoother,ScrollToPlugin,Tex
 const App = () => {
     return (
         <>  
+        <ProgressBar />
         <Intro />
         <Header />
         <Hero />
