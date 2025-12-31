@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import emailjs from '@emailjs/browser';
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -7,6 +8,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Footer = () => {
     const footerRef = useRef();
+    const form = useRef();
+    const [status, setStatus] = useState("");
+
+    const sendEmail = (e) => {
+        e.preventDefault();
+        setStatus("sending");
+
+        // Substitua pelos seus IDs do EmailJS
+        // Crie uma conta em https://www.emailjs.com/
+        emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', form.current, 'YOUR_PUBLIC_KEY')
+            .then((result) => {
+                console.log(result.text);
+                setStatus("success");
+                e.target.reset();
+                setTimeout(() => setStatus(""), 5000);
+            }, (error) => {
+                console.log(error.text);
+                setStatus("error");
+                setTimeout(() => setStatus(""), 5000);
+            });
+    };
 
     useGSAP(() => {
         const el = footerRef.current; 
@@ -62,11 +84,17 @@ const Footer = () => {
                 <a className="link link-hover cursor-target" href="#about">Sobre mim</a>
             </nav>
             
-            <nav>
+            <form ref={form} onSubmit={sendEmail} className="flex flex-col gap-2 w-full max-w-xs">
                 <h6 className="footer-title opacity-60">CONTATO</h6>
-                <a href="mailto:seuemail@exemplo.com" className="link link-hover cursor-target">Email</a>
-                <a href="#" className="link link-hover cursor-target">Currículo</a>
-            </nav>
+                <input type="text" name="user_name" placeholder="Nome" className="input input-bordered input-sm w-full" required />
+                <input type="email" name="user_email" placeholder="Email" className="input input-bordered input-sm w-full" required />
+                <textarea name="message" placeholder="Mensagem" className="textarea textarea-bordered textarea-sm w-full" required></textarea>
+                <button type="submit" className="btn btn-primary btn-sm cursor-target" disabled={status === "sending"}>
+                    {status === "sending" ? "Enviando..." : "Enviar"}
+                </button>
+                {status === "success" && <p className="text-success text-xs">Mensagem enviada com sucesso!</p>}
+                {status === "error" && <p className="text-error text-xs">Erro ao enviar. Tente novamente.</p>}
+            </form>
             
             <nav>
                 <h6 className="footer-title opacity-60">Social</h6>
