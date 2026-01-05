@@ -9,8 +9,7 @@ const Intro = () => {
 
   useGSAP(() => {
     gsap.to(container.current, {
-      rotationX: -90,
-      boxShadow: '0 20px 100px 100px rgba(255, 255, 255, 1)',                                              
+      rotationX: -90,                                            
       scrollTrigger: {
         trigger: container.current, 
         start: 'top 1%',
