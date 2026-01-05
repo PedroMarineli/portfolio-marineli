@@ -3,6 +3,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "./context/LanguageContext";
+import compasslogo from "./assets/compasslogo.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -83,13 +84,13 @@ const Work = () => {
                     <div className="timeline-end mb-10 p-4">
                         <div className="flex flex-col md:flex-row items-center md:items-start gap-4">
                             <div className="avatar shrink-0 md:order-2">
-                                <div className="w-16 rounded-xl bg-base-200 p-2">
-                                    <img src="https://img.icons8.com/fluency/96/server.png" alt="Compass UOL Logo" />
+                                <div className="w-16 p-1 mt-3">
+                                    <img src={compasslogo} alt="Compass UOL Logo" />
                                 </div>
                             </div>
                             <div className="flex-1 md:order-1">
                                 <time className="font-mono italic opacity-70">2025</time>
-                                <div className="text-xl font-bold text-primary mt-1">{t.work.role2} <span className="text-sm opacity-70 font-normal">@ Compass UOL</span></div>
+                                <div className="text-xl font-bold text-primary mt-1">{t.work.role2}     </div>
                                 <p className="mt-2 text-sm md:text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: t.work.desc2 }}></p>
                                 <div className="flex flex-wrap gap-2 mt-3">
                                     <div className="badge badge-primary badge-outline">AWS</div>
