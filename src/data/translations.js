@@ -30,7 +30,7 @@ export const translations = {
             role: "AI Engineer",
             desc1: "Desenvolvedor focado na criação de soluções de software resilientes, escaláveis e seguras. Graduando em Análise e Desenvolvimento de Sistemas pela FATEC, possuo sólida base técnica no desenvolvimento Full-stack, com domínio do ecossistema Java (Spring Boot) e JavaScript (React/Next.js).",
             desc2: "Minha trajetória na Compass UOL consolidou minha atuação na cultura DevSecOps, onde atuei com a automação de pipelines CI/CD via Jenkins e orquestração de containers com Kubernetes em ambientes de alta disponibilidade. Como AWS Certified Cloud Practitioner, aplico as melhores práticas de nuvem para garantir eficiência e integridade em todo o ciclo de vida do software.",
-            desc3: "Atualmente, busco novos desafios onde eu possa integrar inteligência de infraestrutura ao desenvolvimento de aplicações, resolvendo problemas complexos por meio de automação e arquiteturas modernas. Vamos construir algo incrível juntos?"
+            desc3: "Atualmente, busco novos desafios onde eu possa integrar inteligência de infraestrutura ao desenvolvimento de aplicações, resolvendo problemas complexos por meio de automação e arquiteturas modernas."
         },
         footer: {
             rights: "Todos os direitos reservados.",
@@ -78,7 +78,7 @@ export const translations = {
             role: "AI Engineer",
             desc1: "Developer focused on creating resilient, scalable, and secure software solutions. Undergraduate in Systems Analysis and Development at FATEC, I have a solid technical foundation in Full-stack development, mastering the Java (Spring Boot) and JavaScript (React/Next.js) ecosystem.",
             desc2: "My journey at Compass UOL consolidated my performance in the DevSecOps culture, where I worked with CI/CD pipeline automation via Jenkins and container orchestration with Kubernetes in high-availability environments. As an AWS Certified Cloud Practitioner, I apply cloud best practices to ensure efficiency and integrity throughout the software lifecycle.",
-            desc3: "Currently, I seek new challenges where I can integrate infrastructure intelligence into application development, solving complex problems through automation and modern architectures. Let's build something amazing together?"
+            desc3: "Currently, I seek new challenges where I can integrate infrastructure intelligence into application development, solving complex problems through automation and modern architectures."
         },
         footer: {
             rights: "All rights reserved.",
