@@ -6,9 +6,10 @@ export const PROJECTS_DATA = [
             pt: "Sistema de gestão empresarial completo.",
             en: "Complete enterprise resource planning system."
         },
-        tags: ["Java", "Spring"],
+        tags: ["Python", "Django", "Docker"],
         image: "https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp",
-        badge: "novo"
+        badge: "novo",
+        link: "https://github.com/PedroMarineli/atena"
     },
     {
         id: 2,
