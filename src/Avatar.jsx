@@ -35,11 +35,13 @@ export function Avatar(props) {
     const mouseX = state.mouse.x
     const mouseY = state.mouse.y
 
-    const targetRotationY = (mouseX * 0.7) - (Math.PI / 2) 
-    const targetRotationX = -mouseY * 0.7
+    // In the GLTF model, the penguin's beak points along +X.
+    // A base rotation of -Math.PI / 2 aligns +X with +Z (facing the camera directly).
+    const targetRotationY = (mouseX * 0.6) - (Math.PI / 2) 
+    const targetRotationX = -mouseY * 0.5
 
-    headRef.current.rotation.y = THREE.MathUtils.lerp(headRef.current.rotation.y, targetRotationY, 0.1)
-    headRef.current.rotation.x = THREE.MathUtils.lerp(headRef.current.rotation.x, targetRotationX, 0.1)
+    headRef.current.rotation.y = THREE.MathUtils.lerp(headRef.current.rotation.y, targetRotationY, 0.08)
+    headRef.current.rotation.x = THREE.MathUtils.lerp(headRef.current.rotation.x, targetRotationX, 0.08)
 
     const targetScaleY = blink ? 0.02 : 0.124; 
 

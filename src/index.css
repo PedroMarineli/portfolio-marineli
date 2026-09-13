@@ -1,13 +1,94 @@
-@import url('https://fonts.googleapis.com/css2?family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Questrial&family=Saira:ital,wght@0,100..900;1,100..900&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Syne:wght@600;700;800;900&display=swap');
 @import "tailwindcss";
 @plugin "daisyui";
 
-
 @theme {
   --font-sansation: "Sansation", sans-serif;
+  --font-questrial: "Questrial", sans-serif;
+  --font-saira: "Saira", sans-serif;
+  --font-cal-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-body: "Geist", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-canvas: #08090b;
+  --color-surface: #0e1117;
+  --color-surface-hover: #141822;
+  --color-lime: #d2ff00;
+  --color-lime-hover: #e0ff33;
 }
+
+:root {
+  --color-primary: #d2ff00;
+  --color-primary-content: #08090b;
+  --color-base-100: #08090b;
+  --color-base-200: #0e1117;
+  --color-base-300: #141822;
+  --color-base-content: #f8fafc;
+}
+
 @layer base {
-  body {
-    @apply font-sansation;
+  ::selection {
+    background-color: #d2ff00;
+    color: #08090b;
   }
+  html {
+    scroll-behavior: smooth;
+    background-color: #08090b;
+  }
+  body {
+    @apply font-body text-slate-100;
+    background-color: #08090b;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle background fine-grid */
+.fine-grid-overlay {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Mask image gradient for horizontal slider edges */
+.mask-image-gradient {
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+/* 3D perspective tilt utilities for Intro */
+.perspective-midrange {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Interactive card spotlight on hover */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    400px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+    rgba(210, 255, 0, 0.08),
+    transparent 60%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
 }

@@ -8,29 +8,54 @@ export const translations = {
         },
         hero: {
             specialize: "Eu me especializo em",
-            nextLevel: "para levar seu projeto ao próximo nível.",
-            skills: ["Amazon Web Services", "CI/CD", "Kubernetes", "DevSecOps", "Monitoramento", "Automação"]
+            nextLevel: "para levar sua infraestrutura e aplicações ao próximo nível.",
+            skills: [
+                "Amazon Web Services", 
+                "Kubernetes & Docker", 
+                "Terraform & IaC", 
+                "CI/CD Pipelines", 
+                "Python & Bash Scripting", 
+                "DevSecOps",
+                "Platform Engineering"
+            ],
+            ctaProjects: "Ver Projetos",
+            ctaContact: "Falar Comigo"
         },
         projects: {
-            title: "Projetos"
+            title: "Projetos",
+            viewCode: "Github",
+            featured: "Destaque"
         },
         work: {
             title: "Trajetória Profissional",
-            role1: "Analista de Suporte e Infraestrutura",
-            desc1: "Focado na <strong>sustentação de infraestrutura crítica</strong> e continuidade de negócios. Responsável pelo gerenciamento de incidentes de hardware e software, otimização de sistemas operacionais e garantia de disponibilidade do parque tecnológico para os departamentos da organização.",
-            role2: "Estagiário em Cloud & DevSecOps",
-            desc2: "Atuação na <strong>automação de ciclos de entrega (CI/CD)</strong> e modernização de aplicações. Desenvolvimento de pipelines robustos com Jenkins, orquestração de containers com <strong>Kubernetes (K8s)</strong> e provisionamento de recursos em nuvem utilizando serviços <strong>AWS</strong>, seguindo as melhores práticas de segurança e escalabilidade.",
-            tags: {
-                hardware: "Hardware",
-                networks: "Redes"
+            invillia: {
+                role: "Analista DevOps",
+                company: "INVILLIA",
+                period: "2026 — Presente",
+                desc: "Atuação no desenvolvimento de <strong>pipelines CI/CD</strong> para automação de processos de deploy e gerenciamento de infraestrutura como código (IaC) com <strong>Terraform</strong>. Suporte à conteinerização com <strong>Docker</strong>, sustentação e otimização de serviços em nuvem na <strong>AWS</strong> (com foco em soluções como Lambda e serviços core) e criação de automações em <strong>Python e Bash</strong> para redução de toil e aprimoramento de observabilidade.",
+                tags: ["AWS", "Terraform", "Docker", "Python", "CI/CD"]
+            },
+            compass: {
+                role: "Estagiário em Cloud & DevSecOps",
+                company: "COMPASS UOL",
+                period: "2025",
+                desc: "Implementação e manutenção de esteiras <strong>CI/CD com Jenkins</strong> para automação e otimização de fluxos de entrega. Gerenciamento do ciclo de vida de aplicações conteinerizadas com <strong>Kubernetes (K8s)</strong> (configuração de deployments, services e pods) e provisionamento de serviços <strong>AWS</strong> sob cultura ágil e DevSecOps.",
+                tags: ["AWS", "Kubernetes", "Jenkins", "Git", "Linux"]
+            },
+            ibirarema: {
+                role: "Suporte Técnico e Infraestrutura",
+                company: "PREFEITURA DE IBIRAREMA",
+                period: "2023 — 2025",
+                desc: "Suporte direto aos usuários na resolução de incidentes de hardware e software, assegurando a continuidade operacional dos departamentos. Manutenção completa de computadores, instalação de sistemas operacionais, administração de redes locais (LAN) e gestão de periféricos.",
+                tags: ["Hardware", "Redes", "Windows Server", "Helpdesk"]
             }
         },
         about: {
             title: "Sobre mim",
-            role: "AI Engineer",
-            desc1: "Desenvolvedor focado na criação de soluções de software resilientes, escaláveis e seguras. Graduando em Análise e Desenvolvimento de Sistemas pela FATEC, possuo sólida base técnica no desenvolvimento Full-stack, com domínio do ecossistema Java (Spring Boot) e JavaScript (React/Next.js).",
-            desc2: "Minha trajetória na Compass UOL consolidou minha atuação na cultura DevSecOps, onde atuei com a automação de pipelines CI/CD via Jenkins e orquestração de containers com Kubernetes em ambientes de alta disponibilidade. Como AWS Certified Cloud Practitioner, aplico as melhores práticas de nuvem para garantir eficiência e integridade em todo o ciclo de vida do software.",
-            desc3: "Atualmente, busco novos desafios onde eu possa integrar inteligência de infraestrutura ao desenvolvimento de aplicações, resolvendo problemas complexos por meio de automação e arquiteturas modernas."
+            role: "DevOps & Platform Engineer",
+            desc1: "Profissional focado em <strong>DevOps & Platform Engineering</strong>, dedicado a aprimorar a experiência do desenvolvedor (DX) e a arquitetar infraestruturas em nuvem resilientes, automatizadas e escaláveis. Graduado em <strong>Análise e Desenvolvimento de Sistemas pela FATEC</strong>, com sólida base técnica em sistemas operacionais Linux e engenharia de software.",
+            desc2: "Atualmente, como <strong>Analista DevOps na Invillia</strong>, atuo no desenvolvimento de pipelines CI/CD, infraestrutura como código (IaC) utilizando <strong>Terraform</strong>, conteinerização com <strong>Docker</strong> e sustentação de serviços <strong>AWS</strong> (com ênfase em arquiteturas serverless com Lambda). Desenvolvo rotinas de automação em <strong>Python e Bash</strong> para eliminar gargalos manuais e elevar os níveis de observabilidade.",
+            desc3: "Com histórico prático de orquestração com <strong>Kubernetes</strong> e pipelines Jenkins na <strong>Compass UOL</strong>, além da certificação <strong>AWS Certified Cloud Practitioner</strong>, integro segurança, automação e boas práticas de nuvem em todo o ciclo de vida da aplicação para empoderar equipes de engenharia a entregar valor com velocidade e confiabilidade."
         },
         footer: {
             rights: "Todos os direitos reservados.",
@@ -56,29 +81,54 @@ export const translations = {
         },
         hero: {
             specialize: "I specialize in",
-            nextLevel: "to take your project to the next level.",
-            skills: ["Amazon Web Services", "CI/CD", "Kubernetes", "DevSecOps", "Monitoring", "Automation"]
+            nextLevel: "to take your infrastructure and applications to the next level.",
+            skills: [
+                "Amazon Web Services", 
+                "Kubernetes & Docker", 
+                "Terraform & IaC", 
+                "CI/CD Pipelines", 
+                "Python & Bash Scripting", 
+                "DevSecOps",
+                "Platform Engineering"
+            ],
+            ctaProjects: "Explore Projects",
+            ctaContact: "Get in Touch"
         },
         projects: {
-            title: "Projects"
+            title: "Projects",
+            viewCode: "Github",
+            featured: "Featured"
         },
         work: {
             title: "Professional Journey",
-            role1: "Support and Infrastructure Analyst",
-            desc1: "Focused on <strong>critical infrastructure support</strong> and business continuity. Responsible for hardware and software incident management, operating system optimization, and ensuring technology park availability for organizational departments.",
-            role2: "Cloud & DevSecOps Intern",
-            desc2: "Acting in the <strong>automation of delivery cycles (CI/CD)</strong> and application modernization. Development of robust pipelines with Jenkins, container orchestration with <strong>Kubernetes (K8s)</strong>, and cloud resource provisioning using <strong>AWS</strong> services, following security and scalability best practices.",
-            tags: {
-                hardware: "Hardware",
-                networks: "Networks"
+            invillia: {
+                role: "DevOps Analyst",
+                company: "INVILLIA",
+                period: "2026 — Present",
+                desc: "Acting in the development of <strong>CI/CD pipelines</strong> to ensure automated deployment processes and Infrastructure as Code (IaC) management using <strong>Terraform</strong>. Providing support for container implementation with <strong>Docker</strong>, maintaining and optimizing <strong>AWS cloud services</strong> (focusing on serverless solutions like Lambda and core services), and creating automation scripts in <strong>Python and Bash</strong> to eliminate manual toil and improve observability.",
+                tags: ["AWS", "Terraform", "Docker", "Python", "CI/CD"]
+            },
+            compass: {
+                role: "Cloud & DevSecOps Intern",
+                company: "COMPASS UOL",
+                period: "2025",
+                desc: "Implementation and maintenance of <strong>Continuous Integration and Delivery (CI/CD) pipelines using Jenkins</strong> to automate tasks and optimize workflows. Managing the lifecycle of containerized applications directly with <strong>Kubernetes (K8s)</strong> (configuring deployments, services, and monitoring) and provisioning <strong>AWS</strong> cloud services under agile and DevSecOps culture.",
+                tags: ["AWS", "Kubernetes", "Jenkins", "Git", "Linux"]
+            },
+            ibirarema: {
+                role: "Technical Support & Infrastructure",
+                company: "IBIRAREMA CITY HALL",
+                period: "2023 — 2025",
+                desc: "Provided direct user support to employees resolving hardware and software incidents, ensuring the operational continuity of departments. Performed complete desktop and notebook maintenance, operating system installation, local area network (LAN) management, and peripheral administration.",
+                tags: ["Hardware", "Networks", "Windows Server", "Helpdesk"]
             }
         },
         about: {
             title: "About Me",
-            role: "AI Engineer",
-            desc1: "Developer focused on creating resilient, scalable, and secure software solutions. Undergraduate in Systems Analysis and Development at FATEC, I have a solid technical foundation in Full-stack development, mastering the Java (Spring Boot) and JavaScript (React/Next.js) ecosystem.",
-            desc2: "My journey at Compass UOL consolidated my performance in the DevSecOps culture, where I worked with CI/CD pipeline automation via Jenkins and container orchestration with Kubernetes in high-availability environments. As an AWS Certified Cloud Practitioner, I apply cloud best practices to ensure efficiency and integrity throughout the software lifecycle.",
-            desc3: "Currently, I seek new challenges where I can integrate infrastructure intelligence into application development, solving complex problems through automation and modern architectures."
+            role: "DevOps & Platform Engineer",
+            desc1: "Engineer focused on <strong>DevOps & Platform Engineering</strong>, dedicated to enhancing developer experience (DX) and building resilient, automated, and scalable cloud infrastructure. Graduated with a degree in <strong>Systems Analysis and Development from FATEC</strong>, with a strong foundation in Linux systems and software engineering.",
+            desc2: "Currently, as a <strong>DevOps Analyst at Invillia</strong>, I focus on CI/CD pipeline development, Infrastructure as Code (IaC) utilizing <strong>Terraform</strong>, containerization with <strong>Docker</strong>, and maintenance of <strong>AWS cloud services</strong> (particularly serverless solutions like Lambda). I engineer robust automation solutions in <strong>Python and Bash</strong> to reduce manual toil and improve system observability.",
+            desc3: "With prior hands-on experience in <strong>Kubernetes</strong> orchestration and Jenkins pipelines at <strong>Compass UOL</strong>, combined with being an <strong>AWS Certified Cloud Practitioner</strong>, I apply cloud best practices and DevSecOps principles across the entire software lifecycle to empower engineering teams to deliver faster and more securely."
         },
         footer: {
             rights: "All rights reserved.",

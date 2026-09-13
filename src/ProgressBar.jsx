@@ -21,7 +21,7 @@ const ProgressBar = () => {
     return (
         <div 
             ref={progressRef} 
-            className="fixed top-0 left-0 h-1.5 bg-primary z-9999 w-full origin-left scale-x-0"
+            className="fixed top-0 left-0 h-1 bg-[#d2ff00] shadow-[0_0_12px_#d2ff00] z-[999] w-full origin-left scale-x-0"
         />
     );
 };

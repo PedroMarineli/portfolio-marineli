@@ -4,7 +4,6 @@ import { gsap } from 'gsap';
 const TargetCursor = ({
   targetSelector = '.cursor-target',
   hideDefaultCursor = true,
-  parallaxStrength = 0.2, 
 }) => {
   const cursorRef = useRef(null);
   const dotRef = useRef(null);
@@ -24,20 +23,7 @@ const TargetCursor = ({
   const moveCursor = useCallback((x, y) => {
     if (!cursorRef.current) return;
 
-    if (isLockedRef.current) {
-      const { x: centerX, y: centerY } = targetCenterRef.current;
-      
-      const diffX = x - centerX;
-      const diffY = y - centerY;
-
-      gsap.to(cursorRef.current, {
-        x: centerX + diffX * parallaxStrength,
-        y: centerY + diffY * parallaxStrength,
-        duration: 0.3, 
-        ease: 'power3.out',
-        overwrite: 'auto'
-      });
-    } else {
+    if (!isLockedRef.current) {
       gsap.to(cursorRef.current, {
         x,
         y,
@@ -46,7 +32,7 @@ const TargetCursor = ({
         overwrite: 'auto'
       });
     }
-  }, [parallaxStrength]);
+  }, []);
 
   useEffect(() => {
     if (isMobile || !cursorRef.current) return;
@@ -97,7 +83,7 @@ const TargetCursor = ({
       
       let current = directTarget;
       while (current && current !== document.body) {
-        if (current.matches(targetSelector)) {
+        if (current.matches && current.matches(targetSelector)) {
           target = current;
           break;
         }
@@ -120,24 +106,40 @@ const TargetCursor = ({
       targetCenterRef.current = { x: centerX, y: centerY };
 
       const computedStyle = window.getComputedStyle(target);
-      const borderRadius = computedStyle.borderRadius;
-      const paddingOffset = 4;
+      const rawRadius = computedStyle.borderRadius || '0px';
+      const parsedRadius = parseFloat(rawRadius);
+      
+      // Accurately determine matching border radius
+      let targetRadius = '12px';
+      if (parsedRadius >= 20 || rawRadius.includes('9999') || target.classList.contains('rounded-full')) {
+        targetRadius = '9999px';
+      } else if (parsedRadius > 0) {
+        targetRadius = `${parsedRadius + 3}px`;
+      } else {
+        targetRadius = '8px';
+      }
 
+      // Lock cursor right at the center of the target element
       gsap.to(cursorRef.current, {
         x: centerX,
         y: centerY,
-        duration: 0.3,
-        ease: 'power4.out',
+        duration: 0.22,
+        ease: 'power3.out',
         overwrite: true
       });
 
+      // Frame the element with exact matching contour
       gsap.to(dotRef.current, {
-        width: rect.width + paddingOffset,
-        height: rect.height + paddingOffset,
-        borderRadius: '7%', 
-        opacity: 0.3,
-        duration: 0.3, 
-        ease: 'power4.out',
+        width: rect.width + 6,
+        height: rect.height + 6,
+        borderRadius: targetRadius, 
+        backgroundColor: 'rgba(210, 255, 0, 0.08)',
+        borderColor: '#d2ff00',
+        borderWidth: '1.5px',
+        boxShadow: '0 0 16px rgba(210, 255, 0, 0.3)',
+        opacity: 1,
+        duration: 0.22, 
+        ease: 'power3.out',
         overwrite: true 
       });
 
@@ -146,11 +148,15 @@ const TargetCursor = ({
         activeTarget = null;
         
         gsap.to(dotRef.current, {
-          width: 28, 
-          height: 28,
+          width: 14, 
+          height: 14,
           borderRadius: '50%',
+          backgroundColor: '#d2ff00',
+          borderColor: '#d2ff00',
+          borderWidth: '1.5px',
+          boxShadow: '0 0 10px rgba(210, 255, 0, 0.5)',
           opacity: 1,
-          duration: 0.15, 
+          duration: 0.2, 
           ease: 'power2.out',
           overwrite: true 
         });
@@ -171,8 +177,8 @@ const TargetCursor = ({
       if (activeTarget) {
         cleanupTarget(activeTarget);
       }
-      if (styleElement) {
-        document.head.removeChild(styleElement);
+      if (styleElement && styleElement.parentNode) {
+        styleElement.parentNode.removeChild(styleElement);
       }
       isLockedRef.current = false;
     };
@@ -185,12 +191,12 @@ const TargetCursor = ({
   return (
     <div
       ref={cursorRef}
-      className="fixed top-0 left-0 w-0 h-0 pointer-events-none z-99999"
+      className="fixed top-0 left-0 w-0 h-0 pointer-events-none z-[9999]"
       style={{ willChange: 'transform' }}
     >
       <div
         ref={dotRef}
-        className="absolute top-1/2 left-1/2 w-7 h-7 bg-white -translate-x-1/2 rounded-full -translate-y-1/2"
+        className="absolute top-1/2 left-1/2 w-3.5 h-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d2ff00] bg-[#d2ff00] shadow-[0_0_10px_rgba(210,255,0,0.5)] pointer-events-none"
         style={{ willChange: 'transform, width, height, border-radius, opacity' }}
       />
     </div>
