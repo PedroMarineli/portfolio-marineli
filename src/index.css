@@ -92,3 +92,29 @@
 .spotlight-card:hover::before {
   opacity: 1;
 }
+
+/* Custom code block scrollbar */
+.code-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.code-scrollbar::-webkit-scrollbar-track {
+  background: rgba(8, 9, 11, 0.6);
+}
+.code-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+.code-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #d2ff00;
+}
+
+/* Smooth hide scrollbar for horizontal lists */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

@@ -23,8 +23,24 @@ export const translations = {
         },
         projects: {
             title: "Projetos",
-            viewCode: "Github",
-            featured: "Destaque"
+            viewCode: "GitHub",
+            featured: "Destaque",
+            sectionSubtitle: "// 04 PROJETOS & REPOSITÓRIOS EM DESTAQUE",
+            tabs: {
+                ui: "UI & Visão Geral",
+                architecture: "Arquitetura & Infra",
+                code: "Código & IaC"
+            },
+            flowTitle: "Fluxo de Execução & Topologia",
+            decisionsTitle: "Decisões de Engenharia & Nuvem",
+            highlightsTitle: "Diferenciais de Interface & UX",
+            copyCode: "Copiar Código",
+            copied: "Copiado!",
+            visitRepo: "Ver no GitHub",
+            visitDemo: "Ver Demo",
+            techStack: "Stack Tecnológica",
+            quickNav: "Navegação Rápida",
+            livePreview: "Preview Interativo"
         },
         work: {
             title: "Trajetória Profissional",
@@ -96,8 +112,24 @@ export const translations = {
         },
         projects: {
             title: "Projects",
-            viewCode: "Github",
-            featured: "Featured"
+            viewCode: "GitHub",
+            featured: "Featured",
+            sectionSubtitle: "// 04 FEATURED PROJECTS & REPOSITORIES",
+            tabs: {
+                ui: "UI & Overview",
+                architecture: "Architecture & Infra",
+                code: "Code & IaC"
+            },
+            flowTitle: "Execution Flow & Topology",
+            decisionsTitle: "Engineering & Cloud Decisions",
+            highlightsTitle: "Interface Highlights & UX",
+            copyCode: "Copy Code",
+            copied: "Copied!",
+            visitRepo: "View on GitHub",
+            visitDemo: "Live Demo",
+            techStack: "Tech Stack",
+            quickNav: "Quick Jump",
+            livePreview: "Interactive Preview"
         },
         work: {
             title: "Professional Journey",
