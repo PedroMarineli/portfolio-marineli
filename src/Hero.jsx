@@ -1,13 +1,9 @@
 "use client"; 
 
-import { Suspense, useRef, useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { Environment } from '@react-three/drei';
+import { useRef, useState, useEffect } from 'react';
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Avatar } from './Avatar'; 
-import Loader from './Loader';
 import { useLanguage } from './context/LanguageContext';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -96,27 +92,11 @@ const Hero = () => {
 
     return (
         <section ref={heroRef} className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center pt-12 sm:pt-16 pb-10 sm:pb-14 px-4" id="home">
-            {/* 3D Interactive Penguin Avatar Canvas (Segue o mouse em toda a tela) */}
-            <div className="w-full h-[260px] sm:h-[300px] md:h-[340px] relative z-0 flex items-center justify-center pointer-events-none">
-                <Canvas 
-                    camera={{ position: [0, 0, 4.2], fov: 35 }} 
-                    eventSource={typeof document !== 'undefined' ? document.body : undefined} 
-                    eventPrefix="client" 
-                    dpr={[1, 2]}
-                >
-                    <ambientLight intensity={1.8} />
-                    <spotLight position={[10, 10, 10]} angle={0.2} penumbra={1} intensity={2} color="#ffffff" />
-                    <pointLight position={[-10, 5, -5]} intensity={1.2} color="#d2ff00" />
-                    <pointLight position={[5, -5, 5]} intensity={0.8} color="#00e5ff" />
-                    <Suspense fallback={<Loader />}>
-                        <Avatar 
-                            position={[0, -0.05, 0]} 
-                            scale={0.85} 
-                        />
-                        <Environment preset="night" />
-                    </Suspense>
-                </Canvas>
-            </div>
+            {/* Espaço reservado para o Pinguim 3D que agora viaja por todo o site */}
+            <div 
+                id="penguin-hero-slot" 
+                className="w-full h-[240px] sm:h-[280px] md:h-[320px] relative z-0 flex items-center justify-center pointer-events-none" 
+            />
 
             {/* Conteúdo Narrativo Central */}
             <div className="text-center z-10 relative pointer-events-auto w-full max-w-5xl px-4 sm:px-6 mt-1 sm:mt-2"> 

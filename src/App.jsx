@@ -2,6 +2,7 @@ import Intro from './Intro';
 import Header from './Header';
 import ProgressBar from './ProgressBar';
 import Hero from './Hero';
+import PenguinCanvas from './PenguinCanvas';
 import Projects from './Projects';
 import Work from './Work';
 import AboutMe from './AboutMe';
@@ -24,6 +25,7 @@ const App = () => {
             <ProgressBar />
             <Intro />
             <Header />
+            <PenguinCanvas />
             <main>
                 <Hero />
                 <Projects />
