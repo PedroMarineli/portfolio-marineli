@@ -44,6 +44,13 @@ const highlightSyntax = (line, lang) => {
     return <span className="text-slate-200">{line}</span>;
 };
 
+const getAssetUrl = (path) => {
+    if (!path || path.startsWith('http')) return path;
+    const base = import.meta.env.BASE_URL || '/';
+    const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+    return `${base}${cleanPath}`;
+};
+
 const Projects = () => {
     const containerRef = useRef();
     const subRef = useRef();
@@ -517,7 +524,7 @@ const Projects = () => {
                                             {/* Viewport da Imagem do Projeto */}
                                             <div className="relative overflow-hidden bg-black aspect-video flex items-center justify-center group/img">
                                                 <img
-                                                    src={project.image}
+                                                    src={getAssetUrl(project.image)}
                                                     alt={project.title}
                                                     className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
                                                     loading="lazy"

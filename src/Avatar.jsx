@@ -4,7 +4,8 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
 export function Avatar(props) {
-  const { nodes, materials } = useGLTF('/penguin_avatar.glb')
+  const modelUrl = `${import.meta.env.BASE_URL}penguin_avatar.glb`
+  const { nodes, materials } = useGLTF(modelUrl)
   
   const headRef = useRef()
   const leftEyeRef = useRef()
@@ -115,4 +116,4 @@ export function Avatar(props) {
   )
 }
 
-useGLTF.preload('/penguin_avatar.glb')
+useGLTF.preload(`${import.meta.env.BASE_URL}penguin_avatar.glb`)
