@@ -100,8 +100,6 @@ const Hero = () => {
             <div className="w-full h-[260px] sm:h-[300px] md:h-[340px] relative z-0 flex items-center justify-center pointer-events-none">
                 <Canvas 
                     camera={{ position: [0, 0, 4.2], fov: 35 }} 
-                    eventSource={typeof document !== 'undefined' ? document.body : undefined} 
-                    eventPrefix="client" 
                     dpr={[1, 2]}
                 >
                     <ambientLight intensity={1.8} />

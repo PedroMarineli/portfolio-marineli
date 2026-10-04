@@ -11,6 +11,21 @@ export function Avatar(props) {
   const rightEyeRef = useRef()
   const [blink, setBlink] = useState(false)
 
+  const mouseRef = useRef({ x: 0, y: 0 })
+
+  useEffect(() => {
+    const handlePointerMove = (e) => {
+      // Normaliza a posição do mouse [-1, 1] em relação à viewport da janela
+      const x = (e.clientX / window.innerWidth) * 2 - 1
+      const y = -(e.clientY / window.innerHeight) * 2 + 1
+      mouseRef.current.x = x
+      mouseRef.current.y = y
+    }
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true })
+    return () => window.removeEventListener('pointermove', handlePointerMove)
+  }, [])
+
   useEffect(() => {
     let timeoutId;
     const triggerBlink = () => {
@@ -29,19 +44,23 @@ export function Avatar(props) {
     return () => clearTimeout(timeoutId);
   }, []);
 
-  useFrame((state) => {
+  useFrame(() => {
     if (!headRef.current || !leftEyeRef.current || !rightEyeRef.current) return
 
-    const mouseX = state.mouse.x
-    const mouseY = state.mouse.y
+    const mouseX = mouseRef.current.x
+    // Pequeno ajuste para a altura do pinguim na tela inicial
+    const mouseY = mouseRef.current.y - 0.2
 
-    // In the GLTF model, the penguin's beak points along +X.
-    // A base rotation of -Math.PI / 2 aligns +X with +Z (facing the camera directly).
-    const targetRotationY = (mouseX * 0.6) - (Math.PI / 2) 
-    const targetRotationX = -mouseY * 0.5
+    // Com o modelo alinhado para +Z (virado para a câmera):
+    // targetRotationY: rotação no pescoço (olhar esquerda / direita)
+    // targetRotationX: rotação no bico (olhar para cima / baixo)
+    const targetRotationY = mouseX * 0.65
+    const targetRotationX = -mouseY * 0.45
+    const targetRotationZ = mouseX * -0.05
 
     headRef.current.rotation.y = THREE.MathUtils.lerp(headRef.current.rotation.y, targetRotationY, 0.08)
     headRef.current.rotation.x = THREE.MathUtils.lerp(headRef.current.rotation.x, targetRotationX, 0.08)
+    headRef.current.rotation.z = THREE.MathUtils.lerp(headRef.current.rotation.z, targetRotationZ, 0.08)
 
     const targetScaleY = blink ? 0.02 : 0.124; 
 
@@ -53,39 +72,45 @@ export function Avatar(props) {
   })
 
   return (
-    <group {...props} dispose={null} ref={headRef}>
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cubo.geometry}
-        material={materials.bico} 
-        position={[0.832, -0.287, 0.168]}
-        scale={0.325}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        geometry={nodes.Cubo001.geometry}
-        material={materials.Materiais}
-      />
-      <mesh
-        ref={leftEyeRef}
-        castShadow
-        receiveShadow
-        geometry={nodes.Cubo002.geometry}
-        material={materials.olho}
-        position={[0.748, 0.106, 0.328]}
-        rotation={[0, 0, 0.122]}
-      />
-      <mesh
-        ref={rightEyeRef}
-        castShadow
-        receiveShadow
-        geometry={nodes.Cubo003.geometry}
-        material={materials.olho}
-        position={[0.748, 0.106, -0.356]}
-        rotation={[0, 0, 0.122]}
-      />
+    <group {...props} dispose={null}>
+      {/* Grupo com rotação livre para mirar no cursor */}
+      <group ref={headRef}>
+        {/* Alinhamento de base: gira -90° no eixo Y para o bico (+X) apontar para a câmera (+Z) */}
+        <group rotation={[0, -Math.PI / 2, 0]}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Cubo.geometry}
+            material={materials.bico} 
+            position={[0.832, -0.287, 0.168]}
+            scale={0.325}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes.Cubo001.geometry}
+            material={materials.Materiais}
+          />
+          <mesh
+            ref={leftEyeRef}
+            castShadow
+            receiveShadow
+            geometry={nodes.Cubo002.geometry}
+            material={materials.olho}
+            position={[0.748, 0.106, 0.328]}
+            rotation={[0, 0, 0.122]}
+          />
+          <mesh
+            ref={rightEyeRef}
+            castShadow
+            receiveShadow
+            geometry={nodes.Cubo003.geometry}
+            material={materials.olho}
+            position={[0.748, 0.106, -0.356]}
+            rotation={[0, 0, 0.122]}
+          />
+        </group>
+      </group>
     </group>
   )
 }
