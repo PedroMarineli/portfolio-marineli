@@ -1,6 +1,6 @@
 "use client"; 
 
-import { Suspense, useRef, useState, useEffect } from 'react';
+import { Component, Suspense, useRef, useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
 import { useGSAP } from "@gsap/react";
@@ -9,6 +9,25 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Avatar } from './Avatar'; 
 import Loader from './Loader';
 import { useLanguage } from './context/LanguageContext';
+
+class CanvasErrorBoundary extends Component {
+    constructor(props) {
+        super(props);
+        this.state = { hasError: false };
+    }
+    static getDerivedStateFromError() {
+        return { hasError: true };
+    }
+    componentDidCatch(error, info) {
+        console.error("3D Canvas Error:", error, info);
+    }
+    render() {
+        if (this.state.hasError) {
+            return null;
+        }
+        return this.props.children;
+    }
+}
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -98,22 +117,24 @@ const Hero = () => {
         <section ref={heroRef} className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center pt-12 sm:pt-16 pb-10 sm:pb-14 px-4" id="home">
             {/* 3D Interactive Penguin Avatar Canvas (Segue o mouse em toda a tela) */}
             <div className="w-full h-[260px] sm:h-[300px] md:h-[340px] relative z-0 flex items-center justify-center pointer-events-none">
-                <Canvas 
-                    camera={{ position: [0, 0, 4.2], fov: 35 }} 
-                    dpr={[1, 2]}
-                >
-                    <ambientLight intensity={1.8} />
-                    <spotLight position={[10, 10, 10]} angle={0.2} penumbra={1} intensity={2} color="#ffffff" />
-                    <pointLight position={[-10, 5, -5]} intensity={1.2} color="#d2ff00" />
-                    <pointLight position={[5, -5, 5]} intensity={0.8} color="#00e5ff" />
-                    <Suspense fallback={<Loader />}>
-                        <Avatar 
-                            position={[0, -0.05, 0]} 
-                            scale={0.85} 
-                        />
-                        <Environment preset="night" />
-                    </Suspense>
-                </Canvas>
+                <CanvasErrorBoundary>
+                    <Canvas 
+                        camera={{ position: [0, 0, 4.2], fov: 35 }} 
+                        dpr={[1, 2]}
+                    >
+                        <ambientLight intensity={1.8} />
+                        <spotLight position={[10, 10, 10]} angle={0.2} penumbra={1} intensity={2} color="#ffffff" />
+                        <pointLight position={[-10, 5, -5]} intensity={1.2} color="#d2ff00" />
+                        <pointLight position={[5, -5, 5]} intensity={0.8} color="#00e5ff" />
+                        <Suspense fallback={<Loader />}>
+                            <Avatar 
+                                position={[0, -0.05, 0]} 
+                                scale={0.85} 
+                            />
+                            <Environment preset="night" />
+                        </Suspense>
+                    </Canvas>
+                </CanvasErrorBoundary>
             </div>
 
             {/* Conteúdo Narrativo Central */}

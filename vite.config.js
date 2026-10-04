@@ -4,9 +4,15 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
-export default defineConfig(({ command }) => ({
-  base: process.env.VITE_BASE_PATH || (command === 'build' ? '/portfolio-marineli/' : '/'),
-  plugins: [react(), tailwindcss()],
+export default defineConfig(({ command }) => {
+  let base = process.env.VITE_BASE_PATH || (command === 'build' ? '/portfolio-marineli/' : '/')
+  if (!base.endsWith('/')) {
+    base += '/'
+  }
+
+  return {
+    base,
+    plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {
       output: {
@@ -21,4 +27,5 @@ export default defineConfig(({ command }) => ({
       }
     }
   }
-}))
+}
+})
