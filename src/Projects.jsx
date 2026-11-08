@@ -26,12 +26,12 @@ const highlightSyntax = (line, lang) => {
             </span>
         );
     }
-    if ((lang === "java" || lang === "javascript") && (trimmed.startsWith("public") || trimmed.startsWith("private") || trimmed.startsWith("import") || trimmed.startsWith("export") || trimmed.startsWith("const") || trimmed.startsWith("return"))) {
+    if ((lang === "java" || lang === "javascript" || lang === "go") && (trimmed.startsWith("public") || trimmed.startsWith("private") || trimmed.startsWith("import") || trimmed.startsWith("export") || trimmed.startsWith("const") || trimmed.startsWith("return") || trimmed.startsWith("package") || trimmed.startsWith("func") || trimmed.startsWith("type"))) {
         const words = line.split(" ");
         return (
             <span>
                 {words.map((w, idx) => {
-                    const isKeyword = ["public", "private", "class", "import", "from", "export", "const", "return", "new", "for", "switch", "case"].includes(w.trim());
+                    const isKeyword = ["public", "private", "class", "import", "from", "export", "const", "return", "new", "for", "switch", "case", "package", "func", "type", "struct"].includes(w.trim());
                     return isKeyword ? (
                         <span key={idx} className="text-[#d2ff00] font-bold">{w} </span>
                     ) : (

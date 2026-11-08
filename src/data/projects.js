@@ -1,110 +1,91 @@
 export const PROJECTS_DATA = [
     {
         id: 1,
-        slug: "atena-erp",
+        slug: "niceclip-v4",
         number: "01",
-        title: "Atena ERP",
+        title: "NiceClip Studio v4",
         category: {
-            pt: "Arquitetura Cloud & ERP Corporativo",
-            en: "Cloud Architecture & Enterprise ERP"
+            pt: "Plataforma de IA & Microsserviços Multimodais",
+            en: "AI Platform & Multimodal Microservices"
         },
         badge: {
-            pt: "Cloud Native // Destaque",
-            en: "Cloud Native // Featured"
+            pt: "Go 1.22 & AI Engine // Destaque",
+            en: "Go 1.22 & AI Engine // Featured"
         },
         desc: {
-            pt: "ERP corporativo modular com gestão de vendas, controle financeiro e dashboard analítico. Arquitetura em nuvem com alta disponibilidade, microsserviços desacoplados e orquestração de containers.",
-            en: "Modular enterprise ERP featuring sales management, financial tracking, and analytical dashboards. Cloud-native architecture with high availability, decoupled services, and container orchestration."
+            pt: "Ecossistema de microsserviços distribuídos para ingestão de lives/VODs, transcrição via Faster-Whisper, curadoria viral multimodal com LLMs (Ollama) e renderização acelerada por GPU de cortes verticais 9:16.",
+            en: "Distributed microservices ecosystem for VOD/live ingestion, Faster-Whisper transcription, multimodal viral curation via LLMs (Ollama), and GPU-accelerated 9:16 vertical video rendering."
         },
         metrics: [
-            { label: { pt: "Disponibilidade", en: "Availability" }, value: "99.9%" },
-            { label: { pt: "Orquestração", en: "Orchestration" }, value: "K8s Pods" },
-            { label: { pt: "Esteira", en: "Pipeline" }, value: "CI/CD Auto" }
+            { label: { pt: "Arquitetura", en: "Architecture" }, value: "8 Serviços" },
+            { label: { pt: "Motor Viral", en: "Viral Engine" }, value: "Go + Ollama" },
+            { label: { pt: "Render Pipeline", en: "Render Pipeline" }, value: "FFmpeg GPU" }
         ],
-        tags: ["Python", "Django", "Kubernetes", "Docker", "PostgreSQL", "Redis", "Nginx"],
-        image: "/projects/atena-erp.png",
-        browserUrl: "https://atena-erp.internal/dashboard",
-        link: "https://github.com/PedroMarineli/atena",
+        tags: ["Go", "Python", "Whisper", "Ollama", "FFmpeg", "Docker", "PostgreSQL", "Redis", "WebSockets"],
+        image: "/projects/niceclip-v4.png",
+        browserUrl: "https://niceclip.studio/dashboard",
+        link: "https://github.com/PedroMarineli/niceclipv4",
         architecture: {
             flow: [
-                { step: "01", name: "Client / Ingress", detail: "Nginx Reverse Proxy & SSL Termination" },
-                { step: "02", name: "Cluster K8s", detail: "Deployments com HPA Autoscaling & Health Probes" },
-                { step: "03", name: "Data & Cache", detail: "PostgreSQL StatefulSet (PVC) + Redis Cache" }
+                { step: "01", name: "Ingest & Transcribe", detail: "Downloader yt-dlp, extração de áudio 16kHz e Faster-Whisper com VAD" },
+                { step: "02", name: "Viral Scorer & LLM", detail: "Motor ViralScorer v4.1 em Go, janelamento multi-escala e Ollama" },
+                { step: "03", name: "Render & Delivery", detail: "Pipeline FFmpeg GPU com corte 9:16, legendas .ass e WebSocket Hub" }
             ],
             bullets: {
                 pt: [
-                    "Orquestração em Kubernetes com manifests declarativos de Deployments, Services ClusterIP e ConfigMaps segregados por ambiente.",
-                    "Containerização otimizada com Docker multi-stage build, reduzindo a superfície de ataque e tamanho final da imagem.",
-                    "Persistência de dados em volumes PVC isolados e segredos protegidos via Kubernetes Secrets."
+                    "Arquitetura distribuída em 8 microsserviços desacoplados (Gateway, Curator, Ingest, Render, AI Whisper, Studio Web, Platform Infra e Shared PKG) orquestrados via Go workspace e Docker.",
+                    "Motor ViralScorer v4.1 com detecção multimodal de picos de RMS, densidade de fala, NMS (Non-Maximum Suppression) e refinamento semântico por LLM local.",
+                    "Pipeline de renderização de alto desempenho em Go + FFmpeg com aceleração por hardware (NVENC/VAAPI), enquadramento dinâmico de Facecam e legendas karaokê (.ass) sincronizadas."
                 ],
                 en: [
-                    "Kubernetes orchestration featuring declarative Deployments, ClusterIP Services, and environment-isolated ConfigMaps.",
-                    "Optimized containerization via multi-stage Docker builds, reducing attack surface and final image footprint.",
-                    "Data persistence on isolated PVC volumes with sensitive credentials secured via Kubernetes Secrets."
+                    "Distributed architecture across 8 decoupled microservices (Gateway, Curator, Ingest, Render, AI Whisper, Studio Web, Platform Infra, and Shared PKG) orchestrated via Go workspace and Docker.",
+                    "ViralScorer v4.1 engine featuring multimodal RMS peak detection, speech density metrics, Non-Maximum Suppression (NMS), and local LLM semantic refinement.",
+                    "High-throughput Go + FFmpeg rendering pipeline supporting hardware acceleration (NVENC/VAAPI), dynamic Facecam crop framing, and word-level synchronized karaoke subtitles (.ass)."
                 ]
             }
         },
         uiHighlights: {
             bullets: {
                 pt: [
-                    "Dashboard analítico em tempo real para consolidação instantânea de receitas e despesas.",
-                    "Controle de acesso granular baseado em papéis (RBAC) com trilhas de auditoria para cada ação.",
-                    "Layout responsivo e ergonômico focado em alta velocidade de operação diária de caixa."
+                    "Studio Web Creator Suite com simulador de viewport 9:16 de smartphone, timeline interativa e preview em tempo real.",
+                    "Ferramenta de recorte e enquadramento de Facecam com alinhamento rápido em 4 cantos e Web Audio delay calibrado.",
+                    "Dashboard de curadoria com anéis circulares de pontuação viral (Score S/A/B), filtros por live e métricas de sistema em tempo real via WebSockets."
                 ],
                 en: [
-                    "Real-time analytical dashboard providing instantaneous revenue and expense aggregation.",
-                    "Granular Role-Based Access Control (RBAC) maintaining complete audit trails per user action.",
-                    "Responsive and ergonomic layout tailored for high-speed day-to-day cashier operations."
+                    "Studio Web Creator Suite featuring realistic 9:16 smartphone viewport simulation, interactive timeline, and real-time preview.",
+                    "Interactive Facecam crop tool with 4-corner auto-alignment presets and calibrated Web Audio API live synchronization.",
+                    "Curation dashboard with animated circular viral score gauges (S/A/B tiers), live session filtering, and real-time WebSocket metrics."
                 ]
             }
         },
         code: {
-            filename: "k8s/deployment.yaml",
-            language: "yaml",
-            raw: `apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: atena-api-deployment
-  labels:
-    app: atena-erp
-    tier: backend
-spec:
-  replicas: 3
-  selector:
-    matchLabels:
-      app: atena-erp
-  template:
-    metadata:
-      labels:
-        app: atena-erp
-    spec:
-      containers:
-      - name: atena-api
-        image: ghcr.io/pedromarineli/atena-api:v2.4.0
-        ports:
-        - containerPort: 8000
-        envFrom:
-        - secretRef:
-            name: atena-production-secrets
-        resources:
-          limits:
-            cpu: "500m"
-            memory: "512Mi"
-          requests:
-            cpu: "150m"
-            memory: "256Mi"
-        livenessProbe:
-          httpGet:
-            path: /healthz/
-            port: 8000
-          initialDelaySeconds: 15
-          periodSeconds: 10
-        readinessProbe:
-          httpGet:
-            path: /ready/
-            port: 8000
-          initialDelaySeconds: 5
-          periodSeconds: 5`
+            filename: "curator/scorer.go",
+            language: "go",
+            raw: `// Package curator implementa o motor ViralScorer v4.1
+package curator
+
+type CandidateWindow struct {
+    StartSec    float64
+    EndSec      float64
+    ClimaxSec   float64
+    ViralScore  float64
+    Tier        string
+    Category    string
+    Reasoning   string
+    Words       []models.CaptionWord
+}
+
+// CalculateViralScore computa métricas multimodais (áudio RMS + fala + LLM)
+func (s *Scorer) CalculateViralScore(w *CandidateWindow, weights modeWeights) float64 {
+    rmsScore := s.computeRMSScore(w.StartSec, w.EndSec) * weights.peakRMS
+    speechScore := s.computeSpeechDensity(w.Words) * weights.speech
+    semanticScore := s.evaluateSemanticKeywords(w.RawText) * weights.hook
+    
+    totalScore := math.Min(100.0, rmsScore + speechScore + semanticScore)
+    w.ViralScore = totalScore
+    w.Tier = resolveTier(totalScore) // S: >= 85, A: >= 70, B: >= 55
+    return totalScore
+}`
         }
     },
     {
