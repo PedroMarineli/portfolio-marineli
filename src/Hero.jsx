@@ -1,4 +1,4 @@
-"use client"; 
+"use client";
 
 import { Component, Suspense, useRef, useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
@@ -6,7 +6,7 @@ import { Environment } from '@react-three/drei';
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Avatar } from './Avatar'; 
+import { Avatar } from './Avatar';
 import Loader from './Loader';
 import { useLanguage } from './context/LanguageContext';
 
@@ -38,36 +38,47 @@ const Hero = () => {
     const rotatingTextRef = useRef(null);
     const isFirstRender = useRef(true);
 
-    // Anima a entrada da próxima habilidade após a atualização do estado
     useEffect(() => {
         if (isFirstRender.current) {
             isFirstRender.current = false;
             return;
         }
         if (rotatingTextRef.current) {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             gsap.killTweensOf(rotatingTextRef.current);
-            gsap.fromTo(
-                rotatingTextRef.current,
-                { y: 24, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }
-            );
+            if (prefersReduced) {
+                gsap.fromTo(
+                    rotatingTextRef.current,
+                    { opacity: 0 },
+                    { opacity: 1, duration: 0.2, ease: "power2.out" }
+                );
+            } else {
+                gsap.fromTo(
+                    rotatingTextRef.current,
+                    { y: 18, opacity: 0, filter: "blur(2px)" },
+                    { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.36, ease: "power3.out" }
+                );
+            }
         }
     }, [currentSkillIndex]);
 
-    // Intervalo para alternar suavemente entre as habilidades da lista
     useEffect(() => {
         const skills = t.hero.skills;
         if (!skills || skills.length <= 1) return;
 
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
         const interval = setInterval(() => {
-            if (!rotatingTextRef.current) return;
+            if (document.hidden || !rotatingTextRef.current) return;
 
             gsap.killTweensOf(rotatingTextRef.current);
             gsap.to(rotatingTextRef.current, {
-                y: -24,
+                y: -14,
                 opacity: 0,
-                duration: 0.35,
-                ease: "power2.in",
+                filter: "blur(2px)",
+                duration: 0.24,
+                ease: "power2.out",
                 onComplete: () => {
                     setCurrentSkillIndex((prev) => (prev + 1) % skills.length);
                 }
@@ -80,56 +91,60 @@ const Hero = () => {
     const currentSkill = (t.hero.skills && t.hero.skills.length > 0)
         ? t.hero.skills[currentSkillIndex % t.hero.skills.length]
         : "";
-    
+
     useGSAP(() => {
-        // Animação de entrada disparada no momento exato em que o Hero entra na tela
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: heroRef.current,
-                start: "top 65%",
-                toggleActions: "play none none none",
-            }
+        const mm = gsap.matchMedia();
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: heroRef.current,
+                    start: "top 68%",
+                    toggleActions: "play none none none",
+                }
+            });
+
+            tl.fromTo(".hero-intro-text",
+                { y: 16, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }
+            )
+            .fromTo(".hero-skills-rotator",
+                { y: 14, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" },
+                "-=0.25"
+            )
+            .fromTo(".hero-desc-text",
+                { y: 14, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+                "-=0.25"
+            )
+            .fromTo(".hero-cta-btn",
+                { y: 12, opacity: 0 },
+                { y: 0, opacity: 1, stagger: 0.08, duration: 0.4, ease: "power3.out" },
+                "-=0.22"
+            );
         });
 
-        tl.fromTo(".hero-intro-text",
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }
-        )
-        .fromTo(".hero-skills-rotator",
-            { scale: 0.9, opacity: 0 },
-            { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.7)" },
-            "-=0.25"
-        )
-        .fromTo(".hero-desc-text",
-            { y: 15, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
-            "-=0.25"
-        )
-        .fromTo(".hero-cta-btn",
-            { scale: 0.8, opacity: 0 },
-            { scale: 1, opacity: 1, stagger: 0.1, duration: 0.45, ease: "back.out(2)" },
-            "-=0.2"
-        );
-
+        return () => mm.revert();
     }, { scope: heroRef });
 
     return (
         <section ref={heroRef} className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center pt-12 sm:pt-16 pb-10 sm:pb-14 px-4" id="home">
-            {/* 3D Interactive Penguin Avatar Canvas (Segue o mouse em toda a tela) */}
+            {/* 3D Interactive Penguin Avatar Canvas */}
             <div className="w-full h-[260px] sm:h-[300px] md:h-[340px] relative z-0 flex items-center justify-center pointer-events-none">
                 <CanvasErrorBoundary>
-                    <Canvas 
-                        camera={{ position: [0, 0, 4.2], fov: 35 }} 
+                    <Canvas
+                        camera={{ position: [0, 0, 4.2], fov: 35 }}
                         dpr={[1, 2]}
                     >
-                        <ambientLight intensity={1.8} />
-                        <spotLight position={[10, 10, 10]} angle={0.2} penumbra={1} intensity={2} color="#ffffff" />
-                        <pointLight position={[-10, 5, -5]} intensity={1.2} color="#d2ff00" />
-                        <pointLight position={[5, -5, 5]} intensity={0.8} color="#00e5ff" />
+                        <ambientLight intensity={1.35} />
+                        <spotLight position={[10, 10, 10]} angle={0.22} penumbra={1} intensity={1.85} color="#ffffff" />
+                        <pointLight position={[-10, 5, -5]} intensity={0.9} color="#d2ff00" />
+                        <pointLight position={[5, -5, 5]} intensity={0.45} color="#7dd3fc" />
                         <Suspense fallback={<Loader />}>
-                            <Avatar 
-                                position={[0, -0.05, 0]} 
-                                scale={0.85} 
+                            <Avatar
+                                position={[0, -0.05, 0]}
+                                scale={0.85}
                             />
                             <Environment preset="night" />
                         </Suspense>
@@ -137,38 +152,53 @@ const Hero = () => {
                 </CanvasErrorBoundary>
             </div>
 
-            {/* Conteúdo Narrativo Central */}
-            <div className="text-center z-10 relative pointer-events-auto w-full max-w-5xl px-4 sm:px-6 mt-1 sm:mt-2"> 
-                <div className="flex flex-col items-center space-y-2 sm:space-y-3"> 
-                    <p className="hero-intro-text font-questrial text-base sm:text-xl md:text-2xl text-slate-200 drop-shadow-md tracking-wide">
+            {/* Central Narrative Content */}
+            <div className="text-center z-10 relative pointer-events-auto w-full max-w-4xl px-4 sm:px-6 mt-1 sm:mt-2">
+                <div className="flex flex-col items-center space-y-2.5 sm:space-y-3">
+                    <p className="hero-intro-text font-body text-base sm:text-xl md:text-2xl text-slate-300 tracking-tight">
                         {t.hero.specialize}
                     </p>
 
-                    <div className="hero-skills-rotator h-14 sm:h-16 md:h-18 flex items-center justify-center overflow-hidden w-full px-4">
+                    <div className="hero-skills-rotator h-14 sm:h-16 md:h-[4.5rem] flex items-center justify-center overflow-hidden w-full px-2">
                         <span
                             ref={rotatingTextRef}
-                            className="font-display font-black text-lg sm:text-xl md:text-2xl lg:text-[1.85rem] xl:text-[2.15rem] text-transparent bg-clip-text bg-gradient-to-r from-[#d2ff00] via-white to-slate-200 uppercase tracking-tight inline-block will-change-transform text-center px-4 whitespace-nowrap"
+                            className="font-display font-extrabold text-xl sm:text-2xl md:text-[1.85rem] lg:text-[2.25rem] text-[#d2ff00] uppercase tracking-[-0.025em] inline-block will-change-transform text-center px-3 whitespace-nowrap"
                         >
                             {currentSkill}
                         </span>
                     </div>
 
-                    <p className="hero-desc-text font-questrial text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
+                    <p className="hero-desc-text font-body text-sm sm:text-base md:text-lg text-slate-400 max-w-xl mx-auto leading-relaxed">
                         {t.hero.nextLevel}
                     </p>
 
-                    {/* Botões de Ação */}
-                    <div className="flex flex-wrap items-center justify-center gap-4 pt-2 sm:pt-4">
-                        <a 
-                            href="#projects" 
-                            className="hero-cta-btn px-7 py-3.5 bg-[#d2ff00] hover:bg-[#e0ff33] text-[#08090b] font-display font-black text-xs uppercase tracking-wider rounded-full transition-all shadow-[0_0_20px_rgba(210,255,0,0.3)] hover:shadow-[0_0_30px_rgba(210,255,0,0.5)] hover:scale-105 active:scale-95 cursor-target flex items-center gap-2"
+                    {/* Primary & Secondary CTAs */}
+                    <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3 sm:pt-5">
+                        <a
+                            href="#projects"
+                            className="hero-cta-btn btn-tactile group min-h-[44px] px-7 py-3 bg-[#d2ff00] hover:bg-[#dff94d] text-[#08090b] font-display font-extrabold text-xs uppercase tracking-[0.12em] rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.45)] cursor-target inline-flex items-center gap-2.5"
                         >
                             <span>{t.hero.ctaProjects}</span>
-                            <span>→</span>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="14"
+                                height="14"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.25"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                                className="transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5"
+                            >
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
                         </a>
-                        <a 
-                            href="#about" 
-                            className="hero-cta-btn px-7 py-3.5 border border-white/20 hover:border-[#d2ff00]/60 text-white hover:text-[#d2ff00] font-display font-black text-xs uppercase tracking-wider rounded-full transition-all bg-white/[0.03] hover:bg-[#d2ff00]/5 hover:scale-105 active:scale-95 cursor-target flex items-center"
+                        <a
+                            href="#about"
+                            className="hero-cta-btn btn-tactile min-h-[44px] px-7 py-3 border border-white/[0.14] hover:border-[#d2ff00]/50 text-slate-100 hover:text-[#d2ff00] font-display font-extrabold text-xs uppercase tracking-[0.12em] rounded-full bg-white/[0.03] hover:bg-[#d2ff00]/[0.06] cursor-target inline-flex items-center"
                         >
                             <span>{t.hero.ctaContact}</span>
                         </a>

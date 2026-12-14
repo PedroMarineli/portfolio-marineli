@@ -21,6 +21,12 @@ gsap.registerPlugin(useGSAP, Flip, ScrollTrigger, ScrollToPlugin, TextPlugin, Sc
 const App = () => {
     return (
         <div className="bg-[#08090b] fine-grid-overlay min-h-screen text-slate-100 selection:bg-[#d2ff00] selection:text-[#08090b] relative">  
+            <a
+                href="#home"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:bg-[#d2ff00] focus:text-[#08090b] focus:px-4 focus:py-2.5 focus:rounded-lg focus:font-mono focus:text-xs focus:font-bold focus:shadow-lg"
+            >
+                Skip to content
+            </a>
             <ProgressBar />
             <Intro />
             <Header />

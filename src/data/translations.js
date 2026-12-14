@@ -40,10 +40,16 @@ export const translations = {
             visitDemo: "Ver Demo",
             techStack: "Stack Tecnológica",
             quickNav: "Navegação Rápida",
-            livePreview: "Preview Interativo"
+            livePreview: "Preview Interativo",
+            showcaseLabel: "SHOWCASE",
+            caseStudyLabel: "CASE STUDY",
+            casesCount: "04 CASES COMPLETOS",
+            stepLabel: "ETAPA",
+            codeDisclaimer: "// Trecho real implementado na infraestrutura/código do repositório."
         },
         work: {
             title: "Trajetória Profissional",
+            sectionSubtitle: "// EVOLUÇÃO EM INFRAESTRUTURA, CLOUD & DEVOPS",
             invillia: {
                 role: "Analista DevOps",
                 company: "INVILLIA",
@@ -129,10 +135,16 @@ export const translations = {
             visitDemo: "Live Demo",
             techStack: "Tech Stack",
             quickNav: "Quick Jump",
-            livePreview: "Interactive Preview"
+            livePreview: "Interactive Preview",
+            showcaseLabel: "SHOWCASE",
+            caseStudyLabel: "CASE STUDY",
+            casesCount: "04 FULL CASES",
+            stepLabel: "STEP",
+            codeDisclaimer: "// Real snippet implemented in the repository infrastructure/codebase."
         },
         work: {
             title: "Professional Journey",
+            sectionSubtitle: "// EVOLUTION IN INFRASTRUCTURE, CLOUD & DEVOPS",
             invillia: {
                 role: "DevOps Analyst",
                 company: "INVILLIA",

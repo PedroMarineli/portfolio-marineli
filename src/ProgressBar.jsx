@@ -6,6 +6,7 @@ const ProgressBar = () => {
     const progressRef = useRef(null);
 
     useGSAP(() => {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         gsap.to(progressRef.current, {
             scaleX: 1,
             ease: "none",
@@ -13,15 +14,16 @@ const ProgressBar = () => {
                 trigger: "body",
                 start: "top top",
                 end: "bottom bottom",
-                scrub: 0.3,
+                scrub: prefersReduced ? false : 0.25,
             }
         });
     }, []);
 
     return (
-        <div 
-            ref={progressRef} 
-            className="fixed top-0 left-0 h-1 bg-[#d2ff00] shadow-[0_0_12px_#d2ff00] z-[999] w-full origin-left scale-x-0"
+        <div
+            ref={progressRef}
+            aria-hidden="true"
+            className="fixed top-0 left-0 h-[2px] bg-[#d2ff00] shadow-[0_0_8px_rgba(210,255,0,0.4)] z-[999] w-full origin-left scale-x-0 pointer-events-none will-change-transform"
         />
     );
 };

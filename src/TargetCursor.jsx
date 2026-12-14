@@ -1,115 +1,123 @@
-import { useEffect, useRef, useCallback, useMemo } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
 const TargetCursor = ({
   targetSelector = '.cursor-target',
   hideDefaultCursor = true,
 }) => {
-  const cursorRef = useRef(null);
-  const dotRef = useRef(null);
-  const isLockedRef = useRef(false);
-  const targetCenterRef = useRef({ x: 0, y: 0 }); 
+  const pointerRef = useRef(null);
+  const pointerDotRef = useRef(null);
+  const frameRef = useRef(null);
+  const frameBoxRef = useRef(null);
 
-  const isMobile = useMemo(() => {
+  const [isEnabled, setIsEnabled] = useState(() => {
     if (typeof window === 'undefined') return false;
-    const hasTouchScreen = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    const isSmallScreen = window.innerWidth <= 768;
-    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-    const mobileRegex = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i;
-    const isMobileUserAgent = mobileRegex.test(userAgent.toLowerCase());
-    return (hasTouchScreen && isSmallScreen) || isMobileUserAgent;
-  }, []);
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return finePointer && !reducedMotion;
+  });
 
-  const moveCursor = useCallback((x, y) => {
-    if (!cursorRef.current) return;
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    if (!isLockedRef.current) {
-      gsap.to(cursorRef.current, {
-        x,
-        y,
-        duration: 0.1, 
-        ease: 'power3.out',
-        overwrite: 'auto'
-      });
-    }
+    const updateState = () => {
+      setIsEnabled(pointerQuery.matches && !motionQuery.matches);
+    };
+
+    pointerQuery.addEventListener('change', updateState);
+    motionQuery.addEventListener('change', updateState);
+    return () => {
+      pointerQuery.removeEventListener('change', updateState);
+      motionQuery.removeEventListener('change', updateState);
+    };
   }, []);
 
   useEffect(() => {
-    if (isMobile || !cursorRef.current) return;
+    if (!isEnabled || !pointerRef.current || !frameRef.current || !frameBoxRef.current) return;
 
     let styleElement = null;
     if (hideDefaultCursor) {
       styleElement = document.createElement('style');
       styleElement.innerHTML = `
-        * {
+        body, a, button, [role="button"], .cursor-target {
           cursor: none !important;
+        }
+        input, textarea, select, [contenteditable="true"] {
+          cursor: text !important;
         }
       `;
       document.head.appendChild(styleElement);
     }
 
-    const cursor = cursorRef.current;
-    
-    gsap.set(cursor, {
+    const pointer = pointerRef.current;
+    const pointerDot = pointerDotRef.current;
+    const frame = frameRef.current;
+    const frameBox = frameBoxRef.current;
+
+    const initialX = window.innerWidth / 2;
+    const initialY = window.innerHeight / 2;
+
+    gsap.set([pointer, frame], {
       xPercent: -50,
       yPercent: -50,
-      x: window.innerWidth / 2,
-      y: window.innerHeight / 2
+      x: initialX,
+      y: initialY,
     });
 
+    // Dedicated quickTo for 1:1 responsive pointer dot (never overwritten)
+    const quickPointerX = gsap.quickTo(pointer, 'x', { duration: 0.05, ease: 'power3.out' });
+    const quickPointerY = gsap.quickTo(pointer, 'y', { duration: 0.05, ease: 'power3.out' });
+
+    // Dedicated quickTo for outer ring when unlocked
+    const quickFrameX = gsap.quickTo(frame, 'x', { duration: 0.14, ease: 'power3.out' });
+    const quickFrameY = gsap.quickTo(frame, 'y', { duration: 0.14, ease: 'power3.out' });
+
     let activeTarget = null;
-    let currentLeaveHandler = null;
+    let lastMouse = { x: initialX, y: initialY };
 
-    const cleanupTarget = target => {
-      if (currentLeaveHandler) {
-        target.removeEventListener('mouseleave', currentLeaveHandler);
-      }
-      currentLeaveHandler = null;
-    };
-
-    const moveHandler = e => moveCursor(e.clientX, e.clientY);
-    window.addEventListener('mousemove', moveHandler);
-
-    const scrollHandler = () => {
-      if (activeTarget && currentLeaveHandler) {
-        currentLeaveHandler();
-      }
-    };
-    window.addEventListener('scroll', scrollHandler, { passive: true });
-
-    const enterHandler = e => {
-      const directTarget = e.target;
-      let target = null;
-      
-      let current = directTarget;
+    const findTarget = (el) => {
+      let current = el;
       while (current && current !== document.body) {
         if (current.matches && current.matches(targetSelector)) {
-          target = current;
-          break;
+          return current;
         }
         current = current.parentElement;
       }
+      return null;
+    };
 
-      if (!target || !cursorRef.current || activeTarget === target) return;
+    const unlockTarget = () => {
+      if (!activeTarget) return;
+      activeTarget = null;
 
-      if (activeTarget) {
-        cleanupTarget(activeTarget);
-      }
+      quickFrameX(lastMouse.x);
+      quickFrameY(lastMouse.y);
 
+      gsap.to(frameBox, {
+        width: 24,
+        height: 24,
+        borderRadius: '9999px',
+        backgroundColor: 'rgba(210, 255, 0, 0)',
+        borderColor: 'rgba(210, 255, 0, 0.45)',
+        opacity: 0.75,
+        duration: 0.16,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      });
+    };
+
+    const lockToTarget = (target) => {
       activeTarget = target;
-      isLockedRef.current = true;
-
       const rect = target.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
-      
-      targetCenterRef.current = { x: centerX, y: centerY };
 
       const computedStyle = window.getComputedStyle(target);
       const rawRadius = computedStyle.borderRadius || '0px';
       const parsedRadius = parseFloat(rawRadius);
-      
-      // Accurately determine matching border radius
+
       let targetRadius = '12px';
       if (parsedRadius >= 20 || rawRadius.includes('9999') || target.classList.contains('rounded-full')) {
         targetRadius = '9999px';
@@ -119,86 +127,149 @@ const TargetCursor = ({
         targetRadius = '8px';
       }
 
-      // Lock cursor right at the center of the target element
-      gsap.to(cursorRef.current, {
-        x: centerX,
-        y: centerY,
-        duration: 0.22,
-        ease: 'power3.out',
-        overwrite: true
-      });
+      // Subtle magnetic pull toward mouse so it never feels rigid
+      const offsetX = Math.max(-6, Math.min(6, (lastMouse.x - centerX) * 0.12));
+      const offsetY = Math.max(-4, Math.min(4, (lastMouse.y - centerY) * 0.12));
 
-      // Frame the element with exact matching contour
-      gsap.to(dotRef.current, {
-        width: rect.width + 6,
-        height: rect.height + 6,
-        borderRadius: targetRadius, 
-        backgroundColor: 'rgba(210, 255, 0, 0.08)',
-        borderColor: '#d2ff00',
-        borderWidth: '1.5px',
-        boxShadow: '0 0 16px rgba(210, 255, 0, 0.3)',
+      quickFrameX(centerX + offsetX);
+      quickFrameY(centerY + offsetY);
+
+      gsap.to(frameBox, {
+        width: rect.width + 8,
+        height: rect.height + 8,
+        borderRadius: targetRadius,
+        backgroundColor: 'rgba(210, 255, 0, 0.05)',
+        borderColor: 'rgba(210, 255, 0, 0.85)',
         opacity: 1,
-        duration: 0.22, 
+        duration: 0.18,
         ease: 'power3.out',
-        overwrite: true 
+        overwrite: 'auto',
       });
-
-      const leaveHandler = () => {
-        isLockedRef.current = false;
-        activeTarget = null;
-        
-        gsap.to(dotRef.current, {
-          width: 14, 
-          height: 14,
-          borderRadius: '50%',
-          backgroundColor: '#d2ff00',
-          borderColor: '#d2ff00',
-          borderWidth: '1.5px',
-          boxShadow: '0 0 10px rgba(210, 255, 0, 0.5)',
-          opacity: 1,
-          duration: 0.2, 
-          ease: 'power2.out',
-          overwrite: true 
-        });
-        
-        cleanupTarget(target);
-      };
-
-      currentLeaveHandler = leaveHandler;
-      target.addEventListener('mouseleave', leaveHandler);
     };
 
-    window.addEventListener('mouseover', enterHandler, { passive: true });
+    const moveHandler = (e) => {
+      lastMouse = { x: e.clientX, y: e.clientY };
+
+      // Pointer dot ALWAYS tracks 1:1 with the real mouse
+      quickPointerX(e.clientX);
+      quickPointerY(e.clientY);
+
+      if (activeTarget) {
+        if (!activeTarget.isConnected) {
+          unlockTarget();
+          return;
+        }
+        const rect = activeTarget.getBoundingClientRect();
+        const pad = 4;
+        const isInside =
+          e.clientX >= rect.left - pad &&
+          e.clientX <= rect.right + pad &&
+          e.clientY >= rect.top - pad &&
+          e.clientY <= rect.bottom + pad;
+
+        if (!isInside) {
+          unlockTarget();
+          return;
+        }
+
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const offsetX = Math.max(-6, Math.min(6, (e.clientX - centerX) * 0.12));
+        const offsetY = Math.max(-4, Math.min(4, (e.clientY - centerY) * 0.12));
+        quickFrameX(centerX + offsetX);
+        quickFrameY(centerY + offsetY);
+      } else {
+        quickFrameX(e.clientX);
+        quickFrameY(e.clientY);
+      }
+    };
+
+    const overHandler = (e) => {
+      const target = findTarget(e.target);
+      if (target) {
+        if (activeTarget !== target) {
+          lockToTarget(target);
+        }
+      } else if (activeTarget) {
+        unlockTarget();
+      }
+    };
+
+    const downHandler = () => {
+      gsap.to(pointerDot, { scale: 0.75, duration: 0.1, ease: 'power2.out', overwrite: 'auto' });
+      if (activeTarget) {
+        gsap.to(frameBox, { scale: 0.97, duration: 0.1, ease: 'power2.out', overwrite: 'auto' });
+      }
+    };
+
+    const upHandler = () => {
+      gsap.to(pointerDot, { scale: 1, duration: 0.14, ease: 'power2.out', overwrite: 'auto' });
+      gsap.to(frameBox, { scale: 1, duration: 0.14, ease: 'power2.out', overwrite: 'auto' });
+    };
+
+    const scrollHandler = () => {
+      if (activeTarget) {
+        unlockTarget();
+      }
+    };
+
+    const blurHandler = () => {
+      if (activeTarget) {
+        unlockTarget();
+      }
+    };
+
+    window.addEventListener('mousemove', moveHandler, { passive: true });
+    window.addEventListener('mouseover', overHandler, { passive: true });
+    window.addEventListener('mousedown', downHandler, { passive: true });
+    window.addEventListener('mouseup', upHandler, { passive: true });
+    window.addEventListener('scroll', scrollHandler, { passive: true });
+    window.addEventListener('blur', blurHandler);
 
     return () => {
       window.removeEventListener('mousemove', moveHandler);
-      window.removeEventListener('mouseover', enterHandler);
+      window.removeEventListener('mouseover', overHandler);
+      window.removeEventListener('mousedown', downHandler);
+      window.removeEventListener('mouseup', upHandler);
       window.removeEventListener('scroll', scrollHandler);
-      if (activeTarget) {
-        cleanupTarget(activeTarget);
-      }
+      window.removeEventListener('blur', blurHandler);
       if (styleElement && styleElement.parentNode) {
         styleElement.parentNode.removeChild(styleElement);
       }
-      isLockedRef.current = false;
     };
-  }, [targetSelector, moveCursor, hideDefaultCursor, isMobile]);
+  }, [targetSelector, hideDefaultCursor, isEnabled]);
 
-  if (isMobile) {
+  if (!isEnabled) {
     return null;
   }
 
   return (
-    <div
-      ref={cursorRef}
-      className="fixed top-0 left-0 w-0 h-0 pointer-events-none z-[9999]"
-      style={{ willChange: 'transform' }}
-    >
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[9999]">
+      {/* Outer framing ring */}
       <div
-        ref={dotRef}
-        className="absolute top-1/2 left-1/2 w-3.5 h-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d2ff00] bg-[#d2ff00] shadow-[0_0_10px_rgba(210,255,0,0.5)] pointer-events-none"
-        style={{ willChange: 'transform, width, height, border-radius, opacity' }}
-      />
+        ref={frameRef}
+        className="fixed top-0 left-0 w-0 h-0 pointer-events-none"
+        style={{ willChange: 'transform' }}
+      >
+        <div
+          ref={frameBoxRef}
+          className="absolute top-1/2 left-1/2 w-6 h-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d2ff00]/45 opacity-75 pointer-events-none"
+          style={{ willChange: 'transform, width, height, border-radius, opacity' }}
+        />
+      </div>
+
+      {/* 1:1 responsive center dot */}
+      <div
+        ref={pointerRef}
+        className="fixed top-0 left-0 w-0 h-0 pointer-events-none"
+        style={{ willChange: 'transform' }}
+      >
+        <div
+          ref={pointerDotRef}
+          className="absolute top-1/2 left-1/2 w-2 h-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d2ff00] pointer-events-none"
+          style={{ willChange: 'transform' }}
+        />
+      </div>
     </div>
   );
 };

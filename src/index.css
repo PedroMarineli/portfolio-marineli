@@ -1,29 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Questrial&family=Saira:ital,wght@0,100..900;1,100..900&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Syne:wght@600;700;800;900&display=swap');
 @import "tailwindcss";
 @plugin "daisyui";
 
 @theme {
-  --font-sansation: "Sansation", sans-serif;
-  --font-questrial: "Questrial", sans-serif;
-  --font-saira: "Saira", sans-serif;
-  --font-cal-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
-  --font-body: "Geist", "Inter", sans-serif;
+  --font-body: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --color-canvas: #08090b;
-  --color-surface: #0e1117;
-  --color-surface-hover: #141822;
+  --color-surface: #0d1016;
+  --color-surface-elevated: #121620;
+  --color-surface-hover: #171c28;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
   --color-lime: #d2ff00;
-  --color-lime-hover: #e0ff33;
+  --color-lime-hover: #dff94d;
 }
 
 :root {
   --color-primary: #d2ff00;
   --color-primary-content: #08090b;
   --color-base-100: #08090b;
-  --color-base-200: #0e1117;
-  --color-base-300: #141822;
+  --color-base-200: #0d1016;
+  --color-base-300: #121620;
   --color-base-content: #f8fafc;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -31,23 +32,51 @@
     background-color: #d2ff00;
     color: #08090b;
   }
+
   html {
     scroll-behavior: smooth;
     background-color: #08090b;
+    color-scheme: dark;
   }
+
   body {
-    @apply font-body text-slate-100;
+    @apply font-body text-slate-100 antialiased;
     background-color: #08090b;
     overflow-x: hidden;
+    caret-color: #d2ff00;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d2ff00;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #08090b;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(210, 255, 0, 0.55);
   }
 }
 
-/* Subtle background fine-grid */
+/* Subtle architectural grid */
 .fine-grid-overlay {
-  background-size: 36px 36px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
 }
 
 /* Mask image gradient for horizontal slider edges */
@@ -60,37 +89,68 @@
 .perspective-midrange {
   perspective: 1000px;
 }
+
 .preserve-3d {
   transform-style: preserve-3d;
 }
 
-/* Interactive card spotlight on hover */
+/* Tactile button & interactive control feedback */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Tab panel smooth entrance with brief blur mask */
+@keyframes tabPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.tab-panel-enter {
+  animation: tabPanelEnter 220ms var(--ease-out) both;
+}
+
+/* Interactive card spotlight on hover (desktop fine pointer only) */
 .spotlight-card {
   position: relative;
-  overflow: hidden;
 }
 
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    400px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-    rgba(210, 255, 0, 0.08),
-    transparent 60%
-  );
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 1;
-}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      480px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+      rgba(210, 255, 0, 0.06),
+      transparent 62%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms var(--ease-out);
+    z-index: 1;
+  }
 
-.spotlight-card:hover::before {
-  opacity: 1;
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
 }
 
 /* Custom code block scrollbar */
@@ -98,13 +158,16 @@
   height: 6px;
   width: 6px;
 }
+
 .code-scrollbar::-webkit-scrollbar-track {
   background: rgba(8, 9, 11, 0.6);
 }
+
 .code-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
+
 .code-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #d2ff00;
 }
@@ -113,8 +176,34 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tab-panel-enter {
+    animation: none;
+  }
+
+  .btn-tactile {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .btn-tactile:active {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
