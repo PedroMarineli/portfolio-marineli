@@ -197,7 +197,7 @@ const Hero = () => {
                             </svg>
                         </a>
                         <a
-                            href="#about"
+                            href="#contact"
                             className="hero-cta-btn btn-tactile min-h-[44px] px-7 py-3 border border-white/[0.14] hover:border-[#d2ff00]/50 text-slate-100 hover:text-[#d2ff00] font-display font-extrabold text-xs uppercase tracking-[0.12em] rounded-full bg-white/[0.03] hover:bg-[#d2ff00]/[0.06] cursor-target inline-flex items-center"
                         >
                             <span>{t.hero.ctaContact}</span>
