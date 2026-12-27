@@ -1,10 +1,14 @@
-import { createContext, useState, useContext } from 'react';
+import { createContext, useState, useContext, useEffect } from 'react';
 import { translations } from '../data/translations';
 
 const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
     const [language, setLanguage] = useState('pt');
+
+    useEffect(() => {
+        document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en';
+    }, [language]);
 
     const toggleLanguage = () => {
         setLanguage((prev) => (prev === 'pt' ? 'en' : 'pt'));

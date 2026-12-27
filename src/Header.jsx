@@ -121,7 +121,7 @@ const Header = () => {
                             onClick={() => setIsMenuOpen((prev) => !prev)}
                             aria-expanded={isMenuOpen}
                             aria-controls="mobile-nav"
-                            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+                            aria-label={isMenuOpen ? t.header.closeMenu : t.header.openMenu}
                             className="btn-tactile min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-slate-200 hover:text-[#d2ff00] hover:bg-white/[0.05] cursor-target"
                         >
                             <span className="w-5 h-4 flex flex-col justify-between py-0.5" aria-hidden="true">

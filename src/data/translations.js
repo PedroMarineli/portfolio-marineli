@@ -1,10 +1,15 @@
 export const translations = {
     pt: {
+        a11y: {
+            skipToContent: "Pular para o conteúdo"
+        },
         header: {
             home: "Principal",
             projects: "Projetos",
             experience: "Experiência",
-            about: "Sobre mim"
+            about: "Sobre mim",
+            openMenu: "Abrir menu",
+            closeMenu: "Fechar menu"
         },
         hero: {
             specialize: "Eu me especializo em",
@@ -95,11 +100,16 @@ export const translations = {
         }
     },
     en: {
+        a11y: {
+            skipToContent: "Skip to content"
+        },
         header: {
             home: "Home",
             projects: "Projects",
             experience: "Experience",
-            about: "About Me"
+            about: "About Me",
+            openMenu: "Open menu",
+            closeMenu: "Close menu"
         },
         hero: {
             specialize: "I specialize in",

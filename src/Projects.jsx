@@ -52,6 +52,9 @@ const getAssetUrl = (path) => {
     return `${base}${cleanPath}`;
 };
 
+const getLocalizedValue = (value, language) =>
+    value && typeof value === "object" ? value[language] : value;
+
 const TabIcon = ({ type }) => {
     if (type === "ui") {
         return (
@@ -395,7 +398,7 @@ const Projects = () => {
                                                     {project.metrics.map((m, idx) => (
                                                         <div key={idx} className="bg-[#08090b]/70 border border-white/[0.07] rounded-xl p-3.5 text-center sm:text-left">
                                                             <div className="text-base sm:text-lg font-display font-extrabold text-[#d2ff00] tabular-nums">
-                                                                {m.value}
+                                                                {getLocalizedValue(m.value, language)}
                                                             </div>
                                                             <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 uppercase tracking-wider mt-1">
                                                                 {m.label[language]}
@@ -432,7 +435,7 @@ const Projects = () => {
                                                                     {step.name}
                                                                 </div>
                                                                 <p className="text-[11px] text-slate-400 mt-1.5 leading-snug">
-                                                                    {step.detail}
+                                                                    {getLocalizedValue(step.detail, language)}
                                                                 </p>
                                                             </div>
                                                         ))}
