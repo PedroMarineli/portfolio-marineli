@@ -1,5 +1,3 @@
-"use client";
-
 import { Component, Suspense, useRef, useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
