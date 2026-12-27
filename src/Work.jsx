@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "./context/LanguageContext";
 import compasslogo from "./assets/compassLogo.jpg";
+import ibiraremaLogo from "./assets/ibiraremaLogo.svg";
 import invilliaLogo from "./assets/invilliaLogo.svg";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -203,8 +204,8 @@ const Work = () => {
                             <div className="timeline-card group bg-[#0d1016]/90 border border-white/[0.08] hover:border-white/[0.16] rounded-2xl p-6 sm:p-8 shadow-[0_16px_44px_rgba(0,0,0,0.4)] transition-[border-color] duration-250">
                                 <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:justify-end mb-4">
                                     <div className="shrink-0 md:order-2">
-                                        <div className="company-logo w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] p-2 flex items-center justify-center transition-transform duration-250 ease-[var(--ease-out)] group-hover:scale-105">
-                                            <img src="https://img.icons8.com/fluency/96/server.png" alt={t.work.ibirarema.company} className="w-full h-full object-contain" />
+                                        <div className="company-logo w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] p-1 overflow-hidden flex items-center justify-center transition-transform duration-250 ease-[var(--ease-out)] group-hover:scale-105">
+                                            <img src={ibiraremaLogo} alt={t.work.ibirarema.company} className="w-full h-full object-contain rounded-lg" />
                                         </div>
                                     </div>
                                     <div className="flex-1 md:order-1">
