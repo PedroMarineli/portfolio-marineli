@@ -17,7 +17,7 @@ export const PROJECTS_DATA = [
             en: "Distributed microservices ecosystem for VOD/live ingestion, Faster-Whisper transcription, multimodal viral curation via LLMs (Ollama), and GPU-accelerated 9:16 vertical video rendering."
         },
         metrics: [
-            { label: { pt: "Arquitetura", en: "Architecture" }, value: "8 Serviços" },
+            { label: { pt: "Arquitetura", en: "Architecture" }, value: { pt: "8 Serviços", en: "8 Services" } },
             { label: { pt: "Motor Viral", en: "Viral Engine" }, value: "Go + Ollama" },
             { label: { pt: "Render Pipeline", en: "Render Pipeline" }, value: "FFmpeg GPU" }
         ],
@@ -27,9 +27,30 @@ export const PROJECTS_DATA = [
         link: "https://github.com/PedroMarineli/niceclipv4",
         architecture: {
             flow: [
-                { step: "01", name: "Ingest & Transcribe", detail: "Downloader yt-dlp, extração de áudio 16kHz e Faster-Whisper com VAD" },
-                { step: "02", name: "Viral Scorer & LLM", detail: "Motor ViralScorer v4.1 em Go, janelamento multi-escala e Ollama" },
-                { step: "03", name: "Render & Delivery", detail: "Pipeline FFmpeg GPU com corte 9:16, legendas .ass e WebSocket Hub" }
+                {
+                    step: "01",
+                    name: "Ingest & Transcribe",
+                    detail: {
+                        pt: "Downloader yt-dlp, extração de áudio 16kHz e Faster-Whisper com VAD",
+                        en: "yt-dlp downloader, 16kHz audio extraction, and Faster-Whisper with VAD"
+                    }
+                },
+                {
+                    step: "02",
+                    name: "Viral Scorer & LLM",
+                    detail: {
+                        pt: "Motor ViralScorer v4.1 em Go, janelamento multi-escala e Ollama",
+                        en: "Go ViralScorer v4.1 engine, multi-scale windowing, and Ollama"
+                    }
+                },
+                {
+                    step: "03",
+                    name: "Render & Delivery",
+                    detail: {
+                        pt: "Pipeline FFmpeg GPU com corte 9:16, legendas .ass e WebSocket Hub",
+                        en: "GPU FFmpeg pipeline with 9:16 crop, .ass subtitles, and WebSocket Hub"
+                    }
+                }
             ],
             bullets: {
                 pt: [
@@ -116,9 +137,30 @@ func (s *Scorer) CalculateViralScore(w *CandidateWindow, weights modeWeights) fl
         link: "https://github.com/PedroMarineli/bb_front-end",
         architecture: {
             flow: [
-                { step: "01", name: "SPA Frontend", detail: "React SPA com estado desacoplado e feedback instantâneo" },
-                { step: "02", name: "Spring Core API", detail: "Serviços RESTful com Spring Security & JWT" },
-                { step: "03", name: "Data Persistence", detail: "PostgreSQL relacional com migrações via Flyway" }
+                {
+                    step: "01",
+                    name: "SPA Frontend",
+                    detail: {
+                        pt: "React SPA com estado desacoplado e feedback instantâneo",
+                        en: "React SPA with decoupled state and instant feedback"
+                    }
+                },
+                {
+                    step: "02",
+                    name: "Spring Core API",
+                    detail: {
+                        pt: "Serviços RESTful com Spring Security & JWT",
+                        en: "RESTful services with Spring Security & JWT"
+                    }
+                },
+                {
+                    step: "03",
+                    name: "Data Persistence",
+                    detail: {
+                        pt: "PostgreSQL relacional com migrações via Flyway",
+                        en: "Relational PostgreSQL with Flyway migrations"
+                    }
+                }
             ],
             bullets: {
                 pt: [
@@ -211,9 +253,30 @@ public class OrderService {
         link: "https://github.com/PedroMarineli",
         architecture: {
             flow: [
-                { step: "01", name: "UI & Motion", detail: "React 19 + GSAP timelines com aceleração GPU" },
-                { step: "02", name: "State & Cache", detail: "Gerenciamento de estado otimista e offline-ready" },
-                { step: "03", name: "API Gateway", detail: "Endpoints REST leves com payloads JSON compactos" }
+                {
+                    step: "01",
+                    name: "UI & Motion",
+                    detail: {
+                        pt: "React 19 + GSAP timelines com aceleração GPU",
+                        en: "React 19 + GPU-accelerated GSAP timelines"
+                    }
+                },
+                {
+                    step: "02",
+                    name: "State & Cache",
+                    detail: {
+                        pt: "Gerenciamento de estado otimista e offline-ready",
+                        en: "Optimistic, offline-ready state management"
+                    }
+                },
+                {
+                    step: "03",
+                    name: "API Gateway",
+                    detail: {
+                        pt: "Endpoints REST leves com payloads JSON compactos",
+                        en: "Lightweight REST endpoints with compact JSON payloads"
+                    }
+                }
             ],
             bullets: {
                 pt: [
@@ -309,9 +372,30 @@ export const useGoalMotion = () => {
         link: "https://github.com/PedroMarineli/Matemagica",
         architecture: {
             flow: [
-                { step: "01", name: "Client App", detail: "SPA Vue.js com reatividade bidirecional e sons dinâmicos" },
-                { step: "02", name: "Motor de Regras", detail: "Express API gerando desafios e validando soluções" },
-                { step: "03", name: "Analytics", detail: "Rastreamento de progresso e curva de aprendizado" }
+                {
+                    step: "01",
+                    name: "Client App",
+                    detail: {
+                        pt: "SPA Vue.js com reatividade bidirecional e sons dinâmicos",
+                        en: "Vue.js SPA with two-way reactivity and dynamic audio"
+                    }
+                },
+                {
+                    step: "02",
+                    name: "Motor de Regras",
+                    detail: {
+                        pt: "Express API gerando desafios e validando soluções",
+                        en: "Express API generating challenges and validating solutions"
+                    }
+                },
+                {
+                    step: "03",
+                    name: "Analytics",
+                    detail: {
+                        pt: "Rastreamento de progresso e curva de aprendizado",
+                        en: "Progress tracking and learning curve analytics"
+                    }
+                }
             ],
             bullets: {
                 pt: [
