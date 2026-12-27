@@ -9,14 +9,9 @@ import Footer from './Footer';
 import TargetCursor from './TargetCursor';
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-
-import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-import { TextPlugin } from "gsap/TextPlugin";
-import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 
-gsap.registerPlugin(useGSAP, Flip, ScrollTrigger, ScrollToPlugin, TextPlugin, ScrambleTextPlugin); 
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const App = () => {
     return (
