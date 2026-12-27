@@ -40,7 +40,6 @@ const App = () => {
             <TargetCursor 
                 targetSelector=".cursor-target"
                 hideDefaultCursor={true}
-                parallaxStrength={0.2}
             />
         </div>
     );
