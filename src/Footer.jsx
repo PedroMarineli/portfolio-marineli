@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import emailjs from '@emailjs/browser';
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
@@ -7,29 +7,87 @@ import { useLanguage } from "./context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const EMAILJS_PLACEHOLDERS = new Set([
+    "YOUR_SERVICE_ID",
+    "YOUR_TEMPLATE_ID",
+    "YOUR_PUBLIC_KEY",
+]);
+
+const isConfiguredEnvValue = (value) => {
+    if (typeof value !== "string") return false;
+    const trimmed = value.trim();
+    return trimmed.length > 0 && !EMAILJS_PLACEHOLDERS.has(trimmed);
+};
+
+const getEmailJsConfig = () => {
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim() ?? "";
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim() ?? "";
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim() ?? "";
+
+    const missingVars = [];
+    if (!isConfiguredEnvValue(serviceId)) missingVars.push("VITE_EMAILJS_SERVICE_ID");
+    if (!isConfiguredEnvValue(templateId)) missingVars.push("VITE_EMAILJS_TEMPLATE_ID");
+    if (!isConfiguredEnvValue(publicKey)) missingVars.push("VITE_EMAILJS_PUBLIC_KEY");
+
+    return {
+        serviceId,
+        templateId,
+        publicKey,
+        missingVars,
+        isConfigured: missingVars.length === 0,
+    };
+};
+
 const Footer = () => {
     const footerRef = useRef();
     const form = useRef();
+    const statusTimeoutRef = useRef(null);
     const [status, setStatus] = useState("");
     const { t } = useLanguage();
 
+    useEffect(() => {
+        return () => {
+            if (statusTimeoutRef.current) {
+                clearTimeout(statusTimeoutRef.current);
+            }
+        };
+    }, []);
+
+    const scheduleStatusReset = () => {
+        if (statusTimeoutRef.current) {
+            clearTimeout(statusTimeoutRef.current);
+        }
+        statusTimeoutRef.current = setTimeout(() => {
+            setStatus("");
+            statusTimeoutRef.current = null;
+        }, 5000);
+    };
+
     const sendEmail = (e) => {
         e.preventDefault();
-        setStatus("sending");
 
-        const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID';
-        const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
-        const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
+        const { serviceId, templateId, publicKey, missingVars, isConfigured } = getEmailJsConfig();
+
+        if (!isConfigured) {
+            console.warn(
+                `EmailJS não configurado. Variáveis ausentes ou inválidas: ${missingVars.join(", ")}. Consulte .env.example.`
+            );
+            setStatus("unconfigured");
+            scheduleStatusReset();
+            return;
+        }
+
+        setStatus("sending");
 
         emailjs.sendForm(serviceId, templateId, form.current, publicKey)
             .then(() => {
                 setStatus("success");
                 e.target.reset();
-                setTimeout(() => setStatus(""), 5000);
+                scheduleStatusReset();
             }, (error) => {
                 console.error("EmailJS Error:", error);
                 setStatus("error");
-                setTimeout(() => setStatus(""), 5000);
+                scheduleStatusReset();
             });
     };
 
@@ -204,6 +262,11 @@ const Footer = () => {
                         {status === "error" && (
                             <p className="text-rose-300 bg-rose-500/10 border border-rose-500/25 rounded-xl px-3 py-2 text-xs mt-1 font-mono">
                                 {t.footer.error}
+                            </p>
+                        )}
+                        {status === "unconfigured" && (
+                            <p className="text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-xl px-3 py-2 text-xs mt-1 font-mono">
+                                {import.meta.env.DEV ? t.footer.devUnconfigured : t.footer.unconfigured}
                             </p>
                         )}
                     </div>

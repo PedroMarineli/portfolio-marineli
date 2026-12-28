@@ -96,6 +96,8 @@ export const translations = {
             sending: "Enviando...",
             success: "Mensagem enviada com sucesso!",
             error: "Erro ao enviar. Tente novamente.",
+            unconfigured: "Formulário de contato indisponível no momento. Entre em contato pelas redes sociais.",
+            devUnconfigured: "Envio desabilitado em desenvolvimento: configure as variáveis VITE_EMAILJS_* no arquivo .env.",
             social: "Social"
         }
     },
@@ -196,6 +198,8 @@ export const translations = {
             sending: "Sending...",
             success: "Message sent successfully!",
             error: "Error sending. Try again.",
+            unconfigured: "Contact form is currently unavailable. Please reach out via social media.",
+            devUnconfigured: "Sending disabled in development: configure the VITE_EMAILJS_* variables in .env.",
             social: "Social"
         }
     }
