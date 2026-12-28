@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a problem with the portfolio website
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. For security vulnerabilities, please use private vulnerability reporting (Security tab) instead of a public issue.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See the problem
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page / section
+      description: Which page or section of the site is affected? (URL if possible)
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: "e.g. Chrome 130 on Windows, Safari on iPhone"
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Screenshots or anything else that helps.
